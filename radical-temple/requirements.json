@@ -103,5 +103,15 @@
       }
     }
   ],
-  "learningClaim": "After one ~10-minute run, the owner reads (meaning, and with pinyin shown, sound) more of the run's target characters correctly on the post-play check than on the matched pre-play check."
+  "learningClaim": "After one ~10-minute run, the owner reads (meaning, and with pinyin shown, sound) more of the run's target characters correctly on the post-play check than on the matched pre-play check.",
+  "ruleSources": [
+    {
+      "id": "makemeahanzi-dictionary",
+      "publisher": "Make Me a Hanzi (Shaunak Kishore), dictionary.txt built from Unihan and cjklib data",
+      "url": "https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/dictionary.txt",
+      "version": "bddc96d41bef78427ed0e034e9f7e31d71fd1b92",
+      "summary": "Per-character decomposition, semantic (meaning) component, phonetic component, pinyin and English definition for common simplified characters; used to decide which part pairs make real characters and which meaning part each carries.",
+      "scope": "public"
+    }
+  ]
 }

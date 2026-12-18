@@ -25,6 +25,27 @@
       "reason": "design/concept.md is missing",
       "at": "2026-12-18T07:03:00.149Z",
       "elapsedMs": 40963
+    },
+    {
+      "round": 1,
+      "stage": "concept",
+      "reason": "refresh review for this revision: scores must review the current design/concept.md; the recorded concept text digest differs; record conceptDigest \"f745489e87adb6c8766ea9d77f7c9ce1418db81f5c8e40818d5421eeccb3a36c\" after review",
+      "at": "2026-12-18T07:05:24.717Z",
+      "elapsedMs": 144568
+    },
+    {
+      "round": 1,
+      "stage": "concept",
+      "reason": "concepts[0] (lantern-seals): sourceReview: name the builder and a separate source reviewer, then record digest 9b9fa5d62f86d4fa454e778f9d0f02c4f1b73ecaeaddd49240942af54407c1fa after review",
+      "at": "2026-12-18T07:07:53.871Z",
+      "elapsedMs": 149154
+    },
+    {
+      "round": 1,
+      "stage": "pick",
+      "reason": "design/concept-pick.json is missing: show the person the passing concept cards and record their choice",
+      "at": "2026-12-18T07:08:11.496Z",
+      "elapsedMs": 17625
     }
   ]
 }
