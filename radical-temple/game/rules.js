@@ -62,7 +62,7 @@
     for (const n of R.doors) {
       const options = NEEDS[n].filter(usable);
       const shared = options.filter((ch) => SHARED.has(CHARS[ch][1]) && !comps.includes(CHARS[ch][1]));
-      const ch = shared.length && t.chance(0.7) ? t.pick(shared) : t.pick(options);
+      const ch = shared.length && t.chance(0.85) ? t.pick(shared) : t.pick(options);
       comps.push(CHARS[ch][1]);
     }
     // One tempting extra: a component that also fits an early door but is already promised later.
@@ -92,7 +92,7 @@
       S.line = 'mo.open';
       advance(S, t);
     } else {
-      S.oil -= WRONG_COST;
+      if (S.room > 0) S.oil -= WRONG_COST;
       S.water = Math.min(3, S.water + 1);
       S.misses += 1;
       S.events.push({ kind: 'reject', at: S.doors[S.door].id, char: ch, rad, comp, need: n, reason: ch ? 'nofit' : 'nochar' });
@@ -105,24 +105,24 @@
     if (S.door >= S.doors.length) {
       S.events.push({ kind: 'room', at: `room-${S.room}` });
       S.room += 1;
-      if (S.room < ROOMS.length) { dealRoom(S, t); S.line = 'mo.room'; }
+      if (S.room < ROOMS.length) { dealRoom(S, t); S.oil = Math.min(S.maxOil, S.oil + 1); S.line = 'mo.room'; }
     }
   }
 
   window.GAME_RULES = {
     CHARS, NEEDS, ROOMS, lookup, fits,
     init(seed, t) {
-      const S = { room: 0, oil: 7, maxOil: 7, water: 0, misses: 0, stairs: 0, built: [], events: [], line: 'mo.start', lastAction: null };
+      const S = { room: 0, oil: 7, maxOil: 9, water: 0, misses: 0, stairs: 0, built: [], events: [], line: 'mo.start', lastAction: null };
       dealRoom(S, t);
       return S;
     },
     actions(S) {
       if (S.room >= ROOMS.length) return [];
-      const acts = room(S).radicals.map((r) => ({ id: `rad-${r}`, at: `rad-${r}` }));
-      for (const c of [...new Set(S.satchel)]) acts.push({ id: `comp-${c}`, at: `comp-${c}` });
-      if (S.slot.rad || S.slot.comp) acts.push({ id: 'clear', at: 'seal' });
-      if (S.oil > STAIR_COST) acts.push({ id: 'stair', at: 'stair' });
-      if (!S.alcove.used && S.oil > ALCOVE_COST) acts.push({ id: 'alcove', at: 'alcove' });
+      const acts = room(S).radicals.map((r) => ({ id: `rad-${r}`, type: 'rad', at: `rad-${r}` }));
+      for (const c of [...new Set(S.satchel)]) acts.push({ id: `comp-${c}`, type: 'comp', at: `comp-${c}` });
+      if (S.slot.rad || S.slot.comp) acts.push({ id: 'clear', type: 'clear', at: 'seal' });
+      acts.push({ id: 'stair', type: 'stair', idle: true });
+      if (!S.alcove.used && S.oil > ALCOVE_COST) acts.push({ id: 'alcove', type: 'alcove', at: 'alcove' });
       return acts;
     },
     apply(S, a, t) {
@@ -138,7 +138,7 @@
         S.slot = { rad: null, comp: null };
         S.line = 'mo.clear';
       } else if (a.id === 'stair') {
-        S.oil -= STAIR_COST; S.stairs += 1;
+        if (S.room > 0) S.oil -= STAIR_COST; S.stairs += 1;
         S.slot = { rad: null, comp: null };
         S.events.push({ kind: 'stair', at: S.doors[S.door].id });
         S.line = 'mo.stair';
@@ -198,7 +198,7 @@
         };
       },
       task({ difficulty }) { return { oil: [9, 7, 6][difficulty - 1] }; },
-      setup(S, { spec }) { S.oil = spec.oil; S.maxOil = spec.oil; },
+      setup(S, { spec }) { S.oil = spec.oil; S.maxOil = spec.oil + 2; },
       verify(S) {
         const outcome = window.GAME_RULES.status(S);
         return { success: outcome === 'won', outcome, score: S.oil + S.built.length };

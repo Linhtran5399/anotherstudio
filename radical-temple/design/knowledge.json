@@ -1,19 +1,39 @@
 {
   "version": 1,
-  "goal": "Allocate water to maturing crops before frost.",
-  "learner": "A first-time farming game player.",
+  "goal": "Build characters whose whole meaning fits what each door needs, while saving components that later doors share.",
+  "player": "A Mandarin beginner (about 5 points on Duolingo) playing alone on a laptop.",
   "rules": [
     {
       "id": "K1",
       "kind": "skill",
-      "statement": "Before a deadline, use the available water to finish the plot closest to harvest.",
-      "source": "Frost garden sample rules v0.1.0 (game/rules.js).",
-      "boundary": "fictionalised",
-      "boundaryNote": "Growth has three discrete stages and a ripe crop is harvested immediately. This is a resource-allocation exercise.",
-      "misconception": "Spend water on shorter plants before finishing the nearly ripe ones.",
-      "misconceptionSource": "Hypothesised for the sample.",
-      "mechanic": "A watering advances one plot by one stage, and the third stage banks one harvest. Unfinished growth does not count toward the quota.",
-      "verification": "At reset, tend plot 0 and check that score rises by one. Replay the same seed with plot 2 and check that score stays at zero. End day six with two versus three harvests to check the quota boundary."
+      "role": "deciding",
+      "statement": "A character's meaning part (radical) marks a meaning category, but only the whole character's meaning decides whether it fits: 氵 + 也 = 池 'pool' is a water word, while 氵 + 去 = 法 'law', 注 'concentrate' and 活 'live' contain 氵 and are not water words.",
+      "sourceId": "makemeahanzi-dictionary",
+      "section": "dictionary.txt entries for 池, 清, 注, 法, 活, 没 (decomposition, etymology, definition)",
+      "boundary": "simplified",
+      "boundaryNote": "The game uses a beginner subset of 38 characters with their dataset decomposition and a short English meaning; door needs group meanings into broad categories (body of water, washing, food or drink, a person, trees, a crossing, rest, sound, mother, sunny, asking, dwelling).",
+      "misconception": "Trusting the radical alone: any character with 氵 must be a water word.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [],
+      "mechanic": "The player slots a meaning stone and a component stone into the door seal. A real character whose meaning fits opens the door and shows its meaning; a real character that does not fit is carved with its meaning, the water rises and one lantern oil burns.",
+      "verification": "design/knowledge.json ruleCases normal-pool and trap-law: same seed, 氵 + 也 opens door 1, 氵 + 去 leaves it shut and costs one oil."
+    },
+    {
+      "id": "K2",
+      "kind": "skill",
+      "role": "deciding",
+      "statement": "One component appears in several characters of different categories (也 in 池 pool, 他 he, 她 she; 青 in 清 clear, 请 please, 晴 sunny), with the meaning part deciding which word it becomes.",
+      "sourceId": "makemeahanzi-dictionary",
+      "section": "dictionary.txt entries for 池, 他, 她 (decomposition)",
+      "boundary": "simplified",
+      "boundaryNote": "Component stones are a game resource: each is spent when it opens a door, so sharing becomes a planning cost.",
+      "misconception": "A component carries the meaning, so it only belongs to one kind of word.",
+      "misconceptionSource": "hypothesised",
+      "dependsOn": [
+        "K1"
+      ],
+      "mechanic": "Spending a shared component on an early door can leave a later door unbuildable, forcing the side stair (2 oil) or the alcove (1 oil).",
+      "verification": "agents/informed.mjs keeps later doors solvable; the outcome and difficulty suites compare informed and random play."
     }
   ]
 }

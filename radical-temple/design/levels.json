@@ -2,39 +2,67 @@
   "version": 1,
   "beats": [
     {
-      "id": "nursery",
+      "id": "room-1",
       "kind": "teach",
       "intendedDifficulty": 1,
       "rules": [
         "K1"
       ],
       "newConcepts": [
-        "Read plant hnine",
-        "Spend the daily water"
+        "Meaning stone plus component builds a character",
+        "Only a fitting meaning opens the door"
       ],
-      "goal": "Try harvesting in the first three days without a quota."
+      "goal": "Open four doors with 氵 木 亻."
     },
     {
-      "id": "field",
+      "id": "room-2",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "Shared components across doors"
+      ],
+      "goal": "Open five doors adding 口."
+    },
+    {
+      "id": "room-3",
       "kind": "practise",
       "intendedDifficulty": 3,
       "rules": [
-        "K1"
+        "K1",
+        "K2"
       ],
       "newConcepts": [
-        "Harvest deadlines"
+        "女 and shrine words"
       ],
-      "goal": "Bring in three crops by the end of day six."
+      "goal": "Open five doors adding 女."
     },
     {
-      "id": "frost",
+      "id": "room-4",
+      "kind": "practise",
+      "intendedDifficulty": 4,
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "newConcepts": [
+        "讠 and 日 with the shared 青"
+      ],
+      "goal": "Open five doors adding 讠 and 日."
+    },
+    {
+      "id": "room-5",
       "kind": "test",
       "intendedDifficulty": 5,
       "rules": [
-        "K1"
+        "K1",
+        "K2"
       ],
       "newConcepts": [],
-      "goal": "Bring in nine crops total by the end of day ten."
+      "goal": "Open six doors with every meaning stone."
     }
   ]
 }

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "game": "radical-temple",
+  "decisions": [
+    {
+      "stage": "target",
+      "source": "design/targets/keyart.png",
+      "revision": "ba5400c7dbd9966e5bf11c92c0b8f5221a5a00169fc0aa7023780ba5221fbda0",
+      "verdict": "approve",
+      "note": "approve",
+      "at": "2026-12-18T07:40:46.198Z",
+      "buildDigest": "sha256:829fb714b7315aa4744752d69f334890277a66ec07523f90c1e6c27e8b857584",
+      "runtimeDigest": "b3533801fe5ea3d711114d50c2979ea578d6b770435606ac2097f7e938d236f5",
+      "artCapture": "qa/shots/art-cb614a82-1b30-4b0c-81f7-852ed9063675/art.json",
+      "handoffCapture": "production/evidence/handoff-ba5400c7dbd9966e5bf11c92c0b8f5221a5a00169fc0aa7023780ba5221fbda0/handoff.json",
+      "keyArt": {
+        "name": "target.png",
+        "label": "Key art",
+        "role": "key-art",
+        "width": 1280,
+        "height": 720,
+        "format": "png",
+        "sha256": "538042ac3adcfadd9c90730c3e51fadee81a7a5adaf9edf4012e3d8321d60afa"
+      },
+      "views": [
+        {
+          "platform": "desktop",
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "dpr": 1,
+          "phase": "opening",
+          "path": "qa/shots/art-cb614a82-1b30-4b0c-81f7-852ed9063675/desktop-en-opening.png",
+          "sha256": "f8da31052f51c9eba9a81645e4bad9382d468c02a31994d7e4595f44737af256"
+        },
+        {
+          "platform": "desktop",
+          "locale": "en",
+          "width": 1280,
+          "height": 800,
+          "dpr": 1,
+          "phase": "contact",
+          "path": "qa/shots/art-cb614a82-1b30-4b0c-81f7-852ed9063675/desktop-en-contact.png",
+          "sha256": "78cdfcc32577f7eccc587f4b628e80e11a663187af84228add6bedcfaa44837c"
+        },
+        {
+          "platform": "phone",
+          "locale": "en",
+          "width": 390,
+          "height": 844,
+          "dpr": 3,
+          "phase": "opening",
+          "path": "qa/shots/art-cb614a82-1b30-4b0c-81f7-852ed9063675/phone-en-opening.png",
+          "sha256": "86cc4d7d1394a53bba6eb8b6ce54d784ef4da72fe65b34d1b89212b2860ddadd"
+        },
+        {
+          "platform": "phone",
+          "locale": "en",
+          "width": 390,
+          "height": 844,
+          "dpr": 3,
+          "phase": "contact",
+          "path": "qa/shots/art-cb614a82-1b30-4b0c-81f7-852ed9063675/phone-en-contact.png",
+          "sha256": "598f7d8fdb71121fd8c482530fabd91a29ff3c7d0ece640f9550dd44a52602fa"
+        }
+      ]
+    }
+  ]
+}

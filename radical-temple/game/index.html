@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title data-i18n="title"></title>
+<title data-i18n="title">The Lantern Cat's Seals</title>
+<meta name="claude:search" content="A pixel-art browser puzzle game for learning simplified Chinese characters. A black cat lantern-keeper opens stone door seals in a night temple by combining a meaning stone (radical) with a component stone into a real character whose meaning fits the room. Includes optional before-and-after reading checks and a pinyin toggle.">
 <link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
 <link rel="stylesheet" href="style.css" />
 </head>
@@ -21,7 +22,7 @@
   </div>
   <p class="ga-hud" id="goal" data-ga-goal></p>
   <div class="ga-hud" id="clock"></div>
-  <div class="ga-hud" id="oil" data-ga-meter="oil" data-ga-min="0">
+  <div class="ga-hud" id="oil" data-ga-meter="oil" data-ga-min="0" data-ga-threshold="2" data-ga-fail="0">
     <span data-ga-meter-label data-i18n="hud.oil"></span> <span id="total"></span>
     <span id="warning" data-ga-warning hidden data-i18n="hud.warning"></span>
   </div>
@@ -40,9 +41,10 @@
 <section data-ga-run-ready hidden>
   <h2 data-i18n="title"></h2>
   <p data-ga-goal data-i18n="ready.goal"></p>
-  <p id="rules" data-i18n="ready.rules"></p>
+  <p id="rules"></p>
+  <p id="how" data-i18n="ready.rules"></p>
   <p id="check-status"></p>
-  <button class="ga-button" type="button" id="check-before" data-i18n="check.before"></button>
+  <span class="toggles"><button class="ga-button" type="button" id="check-before" data-i18n="check.before"></button></span>
   <button class="ga-button" type="button" data-ga-ui="start"></button>
 </section>
 <section id="menu" data-ga-pause-menu hidden>
@@ -51,7 +53,7 @@
   <button class="ga-button" type="button" data-ga-ui="reset"></button>
 </section>
 <button class="ga-button" type="button" id="end-reset" hidden></button>
-<div id="check" hidden role="dialog" aria-modal="true" aria-labelledby="check-title">
+<div id="check" class="toggles" hidden role="dialog" aria-modal="true" aria-labelledby="check-title">
   <div class="check-card">
     <h2 id="check-title"></h2>
     <p id="check-progress"></p>

@@ -246,5 +246,8 @@
     ],
     "camera": "Straight-on side view at eye level with Mo; door seal centre-right.",
     "conceit": "Lantern-lit stone temple"
-  }
+  },
+  "platforms": [
+    "desktop"
+  ]
 }

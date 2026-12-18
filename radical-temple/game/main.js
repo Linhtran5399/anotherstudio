@@ -24,7 +24,8 @@
     moss: '#7fa83a', mossD: '#4d6b2a', gold: '#f2c230', goldD: '#b8862a', pink: '#e8708a',
     magenta: '#a8327a', ink: '#141018', water: '#4fa3c7', waterD: '#2f6f99', skyD: '#2a4385',
   };
-  let pinyin = localStorage.getItem('lcs-pinyin') === 'on';
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let pinyin = store.get('lcs-pinyin') === 'on';
   let reaction = null;
   let revision = 0;
   let moFrame;
@@ -281,6 +282,15 @@
     if (label) b.setAttribute('aria-label', label);
     return b;
   }
+  function preview(b, key, delta, value) {
+    const pv = document.createElement('span');
+    pv.dataset.gaPreview = ''; pv.className = 'preview';
+    const d = document.createElement('span');
+    d.dataset.gaDelta = delta; d.dataset.gaValue = String(value);
+    d.textContent = `${value > 0 ? '+' : ''}${value} ${t(`hud.${delta}`)}`;
+    pv.append(d, ` · ${t(key)}`);
+    b.append(pv);
+  }
   function layout() {
     const S = K.S;
     const st = K.api.status();
@@ -296,6 +306,7 @@
         b.dataset.gaWorldObject = `rad-${r}`;
         b.innerHTML = `<span class="glyph" lang="zh-CN">${r}</span><span class="sub">${t(`rad.${r}`)}</span>`;
         if (!S.turn && r === '氵') b.dataset.gaPrompt = b.dataset.gaAction;
+        preview(b, 'preview.rad', 'oil', 0);
         radTray.append(b);
       }
       const counts = {};
@@ -304,6 +315,8 @@
         const b = actionButton(`comp-${c}`, `tile comp${S.slot.comp === c ? ' chosen' : ''}`, c);
         b.dataset.gaWorldObject = `comp-${c}`;
         b.innerHTML = `<span class="glyph" lang="zh-CN">${c}</span>${n > 1 ? `<span class="count">×${n}</span>` : ''}`;
+        if (S.turn === 1 && S.slot.rad && !compTray.childElementCount) b.dataset.gaPrompt = 'comp';
+        preview(b, 'preview.comp', 'stones', -1);
         compTray.append(b);
       }
       // seal slots show what is placed; the seal itself takes the stones back
@@ -312,7 +325,8 @@
       place(left, SEAL.x - 15, SEAL.y - 2, 13, 14); place(right, SEAL.x + 2, SEAL.y - 2, 13, 14);
       slots.append(left, right);
       if (legal.has('clear')) {
-        const b = actionButton('clear', 'hotspot', t('action.clear'));
+        const b = actionButton('clear', 'hotspot labelled', t('action.clear'));
+        b.innerHTML = `<span class="tag">${t('action.clear')} <span data-ga-limit="1/1">1/1</span></span>`;
         b.dataset.gaWorldObject = 'seal';
         place(b, SEAL.x - SEAL.r, SEAL.y - SEAL.r, SEAL.r * 2, SEAL.r * 2);
         hotspots.append(b);
@@ -324,17 +338,17 @@
       needText.style.height = 'auto';
       slots.append(needText);
       if (legal.has('stair')) {
-        const b = actionButton('stair', 'hotspot labelled', t('action.stair'));
-        b.dataset.gaWorldObject = 'stair';
-        b.innerHTML = `<span class="tag">${t('action.stair')}</span>`;
-        place(b, STAIR.x, STAIR.y - 8, STAIR.w, STAIR.h + 8);
-        hotspots.append(b);
+        const b = actionButton('stair', 'ga-button', t('action.stair'));
+        b.textContent = t('action.stair');
+        preview(b, 'preview.stair', 'oil', S.room > 0 ? -2 : 0);
+        hudActions.append(b);
       }
       if (legal.has('alcove')) {
         const label = t('action.alcove', { comp: S.alcove.comp });
         const b = actionButton('alcove', 'hotspot labelled', label);
         b.dataset.gaWorldObject = 'alcove';
-        b.innerHTML = `<span class="tag" lang="en">${label}</span>`;
+        b.innerHTML = `<span class="tag" lang="en">${label} <span data-ga-limit="1/1">1/1</span></span>`;
+        preview(b, 'preview.alcove', 'oil', -1);
         place(b, ALCOVE.x, ALCOVE.y, ALCOVE.w, ALCOVE.h);
         hotspots.append(b);
       }
@@ -356,7 +370,8 @@
     const inset = bubble.offsetWidth / 2 + 6;
     bubble.style.left = `${Math.max(inset, Math.min(k.x, cam.W - inset))}px`;
 
-    goal.textContent = playing ? t('goal.room', { room: S.room + 1, door: S.door + 1, doors: S.doors.length }) : '';
+    goal.textContent = !playing ? '' : S.slot.rad ? t('goal.comp', { rad: S.slot.rad }) : S.slot.comp ? t('goal.rad', { comp: S.slot.comp })
+      : t('goal.room', { room: S.room + 1, door: S.door + 1, doors: S.doors.length });
     goal.hidden = !playing;
     clock.textContent = ''; clock.hidden = true;
     oilMeter.dataset.gaMax = S.maxOil; oilMeter.dataset.gaValue = S.oil;
@@ -395,7 +410,7 @@
     if (e.target.closest('[data-ga-restart]')) K.api.reset(Number(params.get('seed')) || 1);
     else if (id) K.api.step(id);
   });
-  pinyinBtn.addEventListener('click', () => { pinyin = !pinyin; localStorage.setItem('lcs-pinyin', pinyin ? 'on' : 'off'); layout(); });
+  pinyinBtn.addEventListener('click', () => { pinyin = !pinyin; store.set('lcs-pinyin', pinyin ? 'on' : 'off'); layout(); });
 
   // ---- events → staged reactions in the world ----
   const audio = window.AudioContext ? new AudioContext() : null;
@@ -445,7 +460,7 @@
     const picks = pool.sort((a, b) => hash(seedOf(ch + a)) - hash(seedOf(ch + b))).slice(0, 3);
     return [ch, ...picks].sort((a, b) => hash(seedOf(a + round)) - hash(seedOf(b + round)));
   }
-  const saved = () => JSON.parse(localStorage.getItem('lcs-check') || '{}');
+  const saved = () => { try { return JSON.parse(store.get('lcs-check') || '{}'); } catch { return {}; } };
   function openCheck(round) {
     const box = $('check');
     let i = 0, score = 0;
@@ -472,7 +487,7 @@
     }
     function finish() {
       const rec = saved(); rec[round] = { score, total: items.length, at: Date.now() };
-      localStorage.setItem('lcs-check', JSON.stringify(rec));
+      store.set('lcs-check', JSON.stringify(rec));
       $('check-char').textContent = ''; $('check-options').replaceChildren(); $('check-progress').textContent = '';
       const done = $('check-done'); done.hidden = false;
       done.textContent = t('check.done', { score, total: items.length }) +

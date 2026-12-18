@@ -74,6 +74,13 @@
       "reason": "the person has not reviewed the style yet: run ga shots <dir> --art, then open ga checkpoint <dir> style --still <key art> and record their verdict",
       "at": "2026-12-18T07:25:30.818Z",
       "elapsedMs": 13665
+    },
+    {
+      "round": 1,
+      "stage": "slice",
+      "reason": "design/slice-scores.json is missing: score the rubric again on the build",
+      "at": "2026-12-18T07:40:46.686Z",
+      "elapsedMs": 915868
     }
   ]
 }
