@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en" data-ga-turn="room">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title">The Lantern Cat's Seals</title>
+<meta name="claude:search" content="A pixel-art browser puzzle game for learning simplified Chinese characters. A black cat lantern-keeper opens stone door seals in a night temple by combining a meaning stone (radical) with a component stone into a real character whose meaning fits the room. Includes optional before-and-after reading checks and a pinyin toggle.">
+<style>
+
+:root {
+  --ga-pack: flat-vector;
+  --ga-sky: #fbf4da;
+  --ga-surface: #fff8e2;
+  --ga-ink: #163346;
+  --ga-accent: #3a6357;
+  --ga-on-accent: #fff7dc;
+  --ga-danger: #ad402c;
+  --ga-success: #387664;
+  --ga-mid: #5699ac;
+  --ga-night: #173449;
+  --ga-ground: #d0dfb3;
+  --ga-font: "Atkinson Hyperlegible Next", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --ga-weight: 600;
+  --ga-type-small: 12px;
+  --ga-type-body: 16px;
+  --ga-type-label: 22px;
+  --ga-type-title: 34px;
+  --ga-type-display: 54px;
+  --ga-type-readable: max(var(--ga-type-body), 18px);
+  --ga-space-xs: 4px;
+  --ga-space-sm: 8px;
+  --ga-space-md: 14px;
+  --ga-space-lg: 22px;
+  --ga-space-xl: 36px;
+  --ga-radius-action: 24px;
+  --ga-radius-edge: 9px;
+  --ga-radius-icon: 50%;
+  --ga-type-fluid-title: clamp(var(--ga-type-label), 4vw, var(--ga-type-title));
+  --ga-type-fluid-display: clamp(var(--ga-type-title), 6vw, var(--ga-type-display));
+  --ga-type-ceremony: clamp(var(--ga-type-title), 10vw, var(--ga-type-display));
+  --ga-border: 1px;
+  --ga-shadow: 0 2px 0 #163346;
+  --ga-ease: cubic-bezier(.22,.75,.27,1);
+  --ga-fast: 125ms;
+  --ga-action: 440ms;
+  --ga-idle: 2800ms;
+}
+
+/* Components inherit semantic roles. Gameplay layout, placement and copy belong to the game. */
+:root {
+  color: var(--ga-ink);
+  background: var(--ga-sky);
+  font: var(--ga-weight) var(--ga-type-body)/1.25 var(--ga-font);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+.ga-button, .ga-panel, .ga-dialogue, .ga-tooltip, .ga-hud, .ga-menu, .ga-card, .ga-toast {
+  color: var(--ga-ink);
+  background: var(--ga-surface);
+  border: var(--ga-border) solid var(--ga-ink);
+  border-radius: var(--ga-radius-edge);
+  box-shadow: var(--ga-shadow);
+}
+.ga-button {
+  appearance: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: var(--ga-space-sm) var(--ga-space-md);
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--ga-radius-action);
+  transition: background-color var(--ga-fast) var(--ga-ease), transform var(--ga-fast) var(--ga-ease);
+}
+.ga-button:is(:hover, [aria-pressed="true"]):not(:disabled), .ga-button[data-primary] {
+  color: var(--ga-on-accent);
+  background: var(--ga-accent);
+}
+.ga-button:active:not(:disabled) { transform: translateY(2px); }
+.ga-button:disabled { opacity: .58; cursor: default; }
+.ga-button:focus-visible, .ga-menu :is(a, button):focus-visible {
+  outline: 3px solid var(--ga-ink);
+  box-shadow: 0 0 0 2px var(--ga-surface);
+  outline-offset: 2px;
+}
+.ga-panel, .ga-dialogue, .ga-menu, .ga-card, .ga-toast { padding: var(--ga-space-md); }
+.ga-dialogue { position: relative; overflow-wrap: anywhere; }
+.ga-hud, .ga-tooltip { padding: var(--ga-space-xs) var(--ga-space-md); }
+.ga-hud { font-variant-numeric: tabular-nums; }
+.ga-tooltip { font-size: var(--ga-type-small); }
+.ga-menu { min-inline-size: min(15rem, 90vw); }
+.ga-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ga-space-sm); }
+.ga-menu .ga-button { inline-size: 100%; text-align: start; }
+.ga-card :is(h2,h3,p) { margin-block: 0 var(--ga-space-sm); }
+.ga-toast[data-tone="success"] { border-color: var(--ga-success); }
+.ga-toast[data-tone="danger"] { border-color: var(--ga-danger); }
+
+@media (min-width: 700px) {
+  :root, .ga-tooltip { font-size: var(--ga-type-readable); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ga-fast: 0ms; --ga-action: 0ms; --ga-idle: 0ms; }
+  .ga-button { transition: none; }
+}
+
+.ga-button { border-radius: 50rem; }
+.ga-hud { border-style: solid solid dashed; }
+.ga-menu { border-left-width: 5px; border-left-color: var(--ga-mid); }
+.ga-card { border-top: 5px solid var(--ga-mid); }
+.ga-toast { border-radius: 40rem; border-inline-start: 5px solid var(--ga-success); }
+.ga-dialogue { border-radius: 24px 24px 24px 3px; }
+
+:root {
+  --ga-ink: #f4ead2; --ga-surface: #1c1a3a; --ga-accent: #f2c230; --ga-on-accent: #1c1a3a;
+  --ga-sky: #3b5fb0; --ga-ground: #6b5a52; --ga-night: #1c1a3a; --ga-success: #7fa83a; --ga-mid: #4a3d3c;
+  --lcs-stone: #6b5a52; --lcs-stone-d: #4a3d3c; --lcs-stone-l: #8a7568; --lcs-gold: #f2c230; --lcs-pink: #e8708a;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+}
+body { margin: 0; height: 100dvh; overflow: hidden; background: #1c1a3a; color: var(--ga-ink); }
+#world, #stage, #hotspots, #bubbles, #seal-slots { position: fixed; inset: 0; }
+#stage { image-rendering: pixelated; }
+#hotspots, #bubbles, #seal-slots { pointer-events: none; }
+.hotspot { position: absolute; pointer-events: auto; background: transparent; border: 0; cursor: pointer; padding: 0; color: var(--ga-ink); }
+.hotspot:is(:hover, :focus-visible) { outline: 2px dashed var(--lcs-gold); outline-offset: 2px; }
+.hotspot.labelled { display: grid; align-content: start; justify-items: center; }
+.hotspot .tag { font-size: 18px; background: #1c1a3acc; padding: 1px 4px; border: 1px solid var(--lcs-stone-l); white-space: normal; max-width: 12em; line-height: 1.2; }
+.slot { position: absolute; display: grid; place-content: center; font-size: clamp(14px, 3.2vmin, 40px); color: var(--lcs-gold); text-shadow: 0 2px 0 #000; font-weight: 700; }
+.need, .corridor { position: absolute; margin: 0; text-align: center; font-size: clamp(18px, 2vmin, 22px); color: var(--ga-ink); text-shadow: 0 1px 0 #000, 0 0 6px #000; }
+.corridor { text-align: right; font-size: clamp(18px, 1.8vmin, 20px); }
+.bubble { position: absolute; transform: translate(-50%, -100%); width: max-content; max-width: min(70vw, 30ch); padding: 4px 8px;
+  background: #1c1a3a; border: 2px solid var(--lcs-stone-l); color: var(--ga-ink); font-size: 18px; }
+.band { position: fixed; inset-inline: 0; display: flex; align-items: center; padding: 6px 12px; pointer-events: none; gap: 10px; }
+.band.top { top: 0; flex-wrap: wrap; align-items: flex-start; font-size: 18px; text-shadow: 0 1px 0 #000; }
+.band.top :is(h1, p) { margin: 0; }
+.band.top h1 { font-size: clamp(16px, 2.2vmin, 24px); color: var(--lcs-gold); }
+#oil #total { letter-spacing: 1px; color: var(--lcs-gold); }
+#oil[data-ga-level="danger"] #total { color: var(--lcs-pink); }
+#warning { color: var(--lcs-pink); font-weight: 700; }
+.band.bottom { bottom: 0; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
+.band button { pointer-events: auto; }
+#ledge { display: flex; gap: 14px; flex-wrap: wrap; pointer-events: auto; }
+.tray { display: flex; gap: 6px; flex-wrap: wrap; }
+.tile { pointer-events: auto; min-width: 56px; min-height: 64px; display: grid; place-items: center; padding: 2px 6px; cursor: pointer;
+  background: var(--lcs-stone); color: #fff6dc; border: 0; box-shadow: inset 0 3px 0 var(--lcs-stone-l), inset 0 -4px 0 var(--lcs-stone-d), 0 3px 0 #120f22;
+  font: inherit; position: relative; }
+.tile .glyph { font-size: 28px; line-height: 1; text-shadow: 0 2px 0 var(--lcs-stone-d); }
+.tile .sub { font-size: 18px; color: #fff3c4; }
+.tile .count { position: absolute; right: 2px; top: 1px; font-size: 18px; color: #fff3c4; background: #1c1a3a; padding: 0 2px; }
+.tile.rad { box-shadow: inset 0 3px 0 var(--lcs-gold), inset 0 -4px 0 var(--lcs-stone-d), 0 3px 0 #120f22; }
+.tile.chosen { outline: 3px solid var(--lcs-gold); transform: translateY(-4px); }
+.tile:is(:hover, :focus-visible) { outline: 2px dashed var(--lcs-gold); }
+.ga-button { font: inherit; }
+#pinyin, #pause { pointer-events: auto; }
+#result { font-size: 18px; color: var(--lcs-gold); max-width: 60ch; }
+#ceremony { position: fixed; left: 50%; top: 36%; transform: translate(-50%, -50%) scale(0); pointer-events: none;
+  display: grid; justify-items: center; color: var(--lcs-gold); text-shadow: 0 3px 0 #000; font-size: 22px; }
+#ceremony .big { font-size: clamp(60px, 14vmin, 150px); line-height: 1; }
+#ceremony.go { animation: stamp 1.6s ease both; }
+@keyframes stamp { 0% { transform: translate(-50%,-50%) scale(1.4); opacity: 0; } 20% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #ceremony.go { animation: fade 1.6s step-end both; } @keyframes fade { 0% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 100% { opacity: 0; } } }
+#check { position: fixed; inset: 0; background: #0d0b1ccc; display: grid; place-items: center; z-index: 50; }
+#check[hidden] { display: none; }
+.check-card { background: #1c1a3a; border: 3px solid var(--lcs-stone-l); padding: 20px 28px; text-align: center; min-width: min(90vw, 420px); }
+#check-char { font-size: 96px; margin: 8px 0; color: var(--lcs-gold); }
+#check-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+[data-ga-run-ready] #check-before { margin-inline-end: 8px; }
+[data-ga-run-ready], #menu { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40;
+  background: #1c1a3aee; border: 3px solid var(--lcs-stone-l); padding: 20px 28px; max-width: min(92vw, 560px); text-align: center; }
+[data-ga-run-ready] h2, #menu h2 { color: var(--lcs-gold); margin-top: 0; }
+#end-reset { position: fixed; right: 12px; top: 12px; }
+
+.tile .preview, .ga-button .preview, .hotspot .preview { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); width: max-content; max-width: 22ch;
+  font-size: 18px; background: #1c1a3a; color: var(--ga-ink); border: 1px solid var(--lcs-stone-l); padding: 2px 6px; display: none; z-index: 5; }
+.tile:is(:hover, :focus-visible) .preview, .ga-button:is(:hover, :focus-visible) .preview, .hotspot:is(:hover, :focus-visible) .preview { display: block; }
+#hud-actions .ga-button { position: relative; }
+
+</style>
+</head>
+<body>
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+  <div id="hotspots"></div>
+  <div id="seal-slots" aria-live="polite"></div>
+  <div id="bubbles" data-ga-feedback></div>
+</div>
+<header id="hud" class="band top" data-ga-hud>
+  <div class="ga-hud">
+    <h1 data-ga-copy="title" data-i18n="title"></h1>
+    <p data-ga-copy="subtitle" data-i18n="subtitle"></p>
+  </div>
+  <p class="ga-hud" id="goal" data-ga-goal></p>
+  <div class="ga-hud" id="clock"></div>
+  <div class="ga-hud" id="oil" data-ga-meter="oil" data-ga-min="0" data-ga-threshold="2" data-ga-fail="0">
+    <span data-ga-meter-label data-i18n="hud.oil"></span> <span id="total"></span>
+    <span id="warning" data-ga-warning hidden data-i18n="hud.warning"></span>
+  </div>
+  <p class="ga-hud" id="result" hidden></p>
+</header>
+<footer class="band bottom">
+  <section data-ga-history-container hidden></section>
+  <div id="ledge">
+    <div id="radicals" class="tray" data-i18n-label="hud.radicals" role="group"></div>
+    <div id="components" class="tray" data-i18n-label="hud.components" role="group"></div>
+  </div>
+  <div id="hud-actions"></div>
+  <button class="ga-button" id="pinyin" type="button" aria-pressed="false"></button>
+  <button class="ga-button" id="pause" type="button"></button>
+</footer>
+<section data-ga-run-ready hidden>
+  <h2 data-i18n="title"></h2>
+  <p data-ga-goal data-i18n="ready.goal"></p>
+  <p id="rules"></p>
+  <p id="how" data-i18n="ready.rules"></p>
+  <p id="check-status"></p>
+  <span class="toggles"><button class="ga-button" type="button" id="check-before" data-i18n="check.before"></button></span>
+  <button class="ga-button" type="button" data-ga-ui="start"></button>
+</section>
+<section id="menu" data-ga-pause-menu hidden>
+  <h2></h2>
+  <button class="ga-button" type="button" data-ga-ui="resume"></button>
+  <button class="ga-button" type="button" data-ga-ui="reset"></button>
+</section>
+<button class="ga-button" type="button" id="end-reset" hidden></button>
+<div id="check" class="toggles" hidden role="dialog" aria-modal="true" aria-labelledby="check-title">
+  <div class="check-card">
+    <h2 id="check-title"></h2>
+    <p id="check-progress"></p>
+    <p id="check-char" lang="zh-CN"></p>
+    <div id="check-options"></div>
+    <p id="check-done" hidden></p>
+    <button class="ga-button" type="button" id="check-close" hidden data-i18n="check.close"></button>
+  </div>
+</div>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script>
+// Game-Anything kernel: turns a pure rules definition into window.__GA__.
+// The random generator lives inside the state, so reset/snapshot/restore are exact for free.
+(function () {
+  function makeKernel(def, makeReset) {
+    let S = null;
+    const listeners = [];
+    let quiet = false;
+    const clone = (x) => JSON.parse(JSON.stringify(x));
+
+    function rand() {
+      S._rng = (S._rng + 0x6d2b79f5) >>> 0;
+      let t = S._rng;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    const tools = {
+      rand,
+      int: (lo, hi) => lo + Math.floor(rand() * (hi - lo + 1)),
+      pick: (arr) => arr[Math.floor(rand() * arr.length)],
+      chance: (p) => rand() < p,
+      log: (text, kind) => { S.log.push({ t: S.turn, text, kind: kind || 'info' }); if (S.log.length > 60) S.log.shift(); },
+    };
+    const emit = (ev, a) => { if (!quiet) listeners.forEach((f) => f(ev, a)); };
+    // A synchronous rules probe can suppress view notifications while it explores a snapshot.
+    function withoutNotifications(run) {
+      const previous = quiet;
+      quiet = true;
+      try { return run(); }
+      finally { quiet = previous; }
+    }
+
+    function resetTask(input) {
+      if (!input?.split) return resetState(input?.seed ?? input);
+      const { seed, split, difficulty, scenario } = input;
+      const descriptor = { seed, split, difficulty, ...(scenario === undefined ? {} : { scenario }) };
+      // Independent task RNG, matching agent-api/js/env-runtime.mjs.
+      let state = seed >>> 0;
+      const random = () => {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = Math.imul(state ^ (state >>> 15), state | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const spec = def.env.task(clone(descriptor), random);
+      resetState(seed, current => def.env.setup(current, clone({ ...descriptor, spec })), descriptor);
+    }
+    function resetState(seed, setup, descriptor) {
+      seed = (seed >>> 0) || 1;
+      S = { _rng: Math.imul(seed, 2654435761) >>> 0, seed, turn: 0, log: [] };
+      Object.assign(S, def.init(seed, tools));
+      if (setup) setup(S);
+      emit('reset', descriptor);
+    }
+    function status() { return def.status(S); }
+    function legalActions() { return status() === 'playing' ? def.actions(S) : []; }
+    function find(a) {
+      const id = typeof a === 'string' ? a : a && a.id;
+      return legalActions().find((x) => x.id === id);
+    }
+    function step(a) {
+      const act = find(a);
+      if (!act) return false;
+      def.apply(S, act, tools);
+      S.turn += 1;
+      emit('step', act);
+      return true;
+    }
+    return {
+      def,
+      on: (f) => listeners.push(f),
+      get S() { return S; },
+      api: {
+        version: 1,
+        withoutNotifications,
+        reset: makeReset ? makeReset(resetState) : resetTask,
+        state: () => clone(S),
+        status,
+        legalActions: () => clone(legalActions()),
+        step,
+        progress: () => Math.max(0, Math.min(1, def.progress(S))),
+        snapshot: () => clone(S),
+        restore: (snap) => { S = clone(snap); emit('restore'); },
+        actionTags: (a) => { const act = find(a); return act && def.tags ? def.tags(S, act) : []; },
+        phase: () => (def.phase ? String(def.phase(S)) : 'all'),
+      },
+    };
+  }
+
+  const resultOutcomes = new Set(['won', 'lost', 'draw']);
+
+  function runHistoryStore() {
+    const limit = 5;
+    const pathname = location.pathname;
+    const directoryEntry = /\/(?:index\.html)?$/.test(pathname);
+    const page = directoryEntry ? pathname.replace(/\/(?:index\.html)?$/, '') : pathname;
+    const prefix = 'ga-history:' + encodeURIComponent(page) + ':';
+    const session = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+    let sequence = 0;
+    let unsaved = [];
+    const valid = (entry) => resultOutcomes.has(entry?.outcome) && Number.isFinite(entry.at) && Math.abs(entry.at) <= 8.64e15;
+    const rank = (entry) => Number.isSafeInteger(entry.rank) ? entry.rank : entry.at;
+    const newest = (a, b) => rank(b) - rank(a) || b.order - a.order || b.key.localeCompare(a.key);
+
+    function json(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) ?? 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function read() {
+      const saved = [];
+      try {
+        for (const key of Object.keys(localStorage)) {
+          if (!key.startsWith(prefix)) continue;
+          const entry = json(key);
+          if (valid(entry)) saved.push({ ...entry, key });
+        }
+        saved.sort(newest);
+        // A record is removable only when at least five newer saved records already exist.
+        // Two tabs can prune the same older record without dropping either tab's new entry.
+        for (const { key } of saved.splice(limit)) localStorage.removeItem(key);
+      } catch { /* Browser storage can be unavailable. */ }
+      return [...saved, ...unsaved].sort(newest).slice(0, limit);
+    }
+
+    return {
+      read,
+      matches: (key) => key === null || key.startsWith(prefix),
+      append(outcome, { good, target }) {
+        const key = prefix + session + '-' + String(++sequence).padStart(10, '0');
+        const at = Date.now();
+        const [latest] = read();
+        // Use the wall clock for display and advance from the last saved position for ordering.
+        const next = latest ? Math.max(at, Math.floor(rank(latest)) + 1) : at;
+        const entry = { outcome, good, target, at, rank: next, order: performance.timeOrigin + performance.now() };
+        // Each completion owns its key, so simultaneous tabs do not replace one another's results.
+        try { localStorage.setItem(key, JSON.stringify(entry)); }
+        catch { unsaved = [{ ...entry, key }, ...unsaved].slice(0, limit); }
+      },
+    };
+  }
+
+  function adoptStyle(css) {
+    // A constructed sheet still applies where a host's content policy refuses inline <style>, as GameHub's does.
+    const style = new CSSStyleSheet();
+    style.replaceSync(css);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, style];
+  }
+
+  function createRunHistory() {
+    const store = runHistoryStore();
+    let list = document.querySelector('[data-ga-history]');
+    let panel = list ? list.closest('[data-ga-history-container]') : document.querySelector('[data-ga-history-container]');
+    const end = panel ?? document.querySelector('#end');
+    if (!list) {
+      list = document.createElement('ol');
+      list.dataset.gaHistory = '';
+      if (end) {
+        const replay = end.querySelector('[data-ga-ui="restart"]');
+        end.insertBefore(list, replay?.parentElement === end ? replay : null);
+      } else {
+        panel = document.createElement('aside');
+        panel.dataset.gaRunHistory = '';
+        panel.append(list);
+        document.body.append(panel);
+      }
+    }
+    let label = list.parentElement.querySelector('[data-ga-history-label]');
+    if (!label) {
+      label = document.createElement('p');
+      label.dataset.gaHistoryLabel = '';
+      list.before(label);
+    }
+    adoptStyle(`
+      :is([data-ga-run-history], [data-ga-history-container]) {
+        width: min(16rem, calc(100vw - 1.5rem)); box-sizing: border-box; padding: .5rem .75rem;
+        max-height: 34dvh; overflow: auto; border: 1px solid; pointer-events: auto;
+        color: var(--ga-ink, CanvasText); background: var(--ga-surface, Canvas);
+      }
+      [data-ga-run-history] {
+        position: fixed; z-index: 2147483646; inset: 24dvh auto auto .75rem;
+      }
+      [data-ga-history-label] { margin: .25rem 0; font-weight: 600; }
+      [data-ga-history] { margin: 0 0 .5rem; padding: 0; list-style: none; }
+      [data-ga-history] li { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: baseline; }
+      [data-ga-history] time { margin-inline-start: auto; }
+      :is([data-ga-run-history], [data-ga-history-container], [data-ga-history-label], [data-ga-history])[hidden] { display: none !important; }
+    `);
+
+    let showing = false;
+    let renderedLanguage;
+    function visible(show) {
+      list.hidden = label.hidden = !show;
+      if (panel) panel.hidden = !show;
+    }
+    function render() {
+      const entries = store.read();
+      renderedLanguage = document.documentElement.lang;
+      const lang = /^zh/i.test(renderedLanguage) ? 'zh-CN' : 'en';
+      const [heading, won, lost, draw] = lang === 'zh-CN'
+        ? ['最近五局', '胜利', '失败', '平局']
+        : ['Last five games', 'Win', 'Loss', 'Draw'];
+      const outcomes = { won, lost, draw };
+      const date = new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'short' });
+      label.textContent = heading;
+      list.replaceChildren(...entries.map(({ outcome, good, target, at }) => {
+        const row = document.createElement('li');
+        row.dataset.outcome = outcome;
+        const result = document.createElement('span');
+        result.className = 'rh-outcome';
+        result.textContent = outcomes[outcome];
+        row.append(result);
+        if (Number.isFinite(good) && Number.isFinite(target)) {
+          const score = document.createElement('span');
+          score.className = 'rh-score';
+          score.textContent = `${good} / ${target}`;
+          row.append(score);
+        }
+        const time = document.createElement('time');
+        time.className = 'rh-age';
+        time.dateTime = new Date(at).toISOString();
+        time.textContent = date.format(at);
+        row.append(time);
+        return row;
+      }));
+      visible(entries.length > 0);
+    }
+    window.addEventListener('storage', (event) => {
+      if (showing && store.matches(event.key)) render();
+    });
+    new MutationObserver(() => {
+      if (showing && document.documentElement.lang !== renderedLanguage) render();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return {
+      record: store.append,
+      show() { showing = true; render(); },
+      hide() { showing = false; visible(false); },
+    };
+  }
+
+  window.GAKernel = makeKernel;
+  if (typeof document !== 'undefined' && document.documentElement) watchForGame();
+
+  function pauseFocus(menu, resume, fallback) {
+    let previous;
+    let open = false;
+    const usable = (el) => el?.getClientRects().length && !el.closest('[inert]') && !el.matches(':disabled');
+    const focus = (el) => el?.focus({ preventScroll: true });
+    window.addEventListener('focusin', (event) => {
+      if (open && !menu.contains(event.target)) focus(resume);
+    }, true);
+    window.addEventListener('keydown', (event) => {
+      if (!open || event.key !== 'Tab') return;
+      const items = [...menu.querySelectorAll('button, a[href], input, select, textarea, [tabindex]')]
+        .filter((el) => el.tabIndex >= 0 && usable(el));
+      const current = items.indexOf(document.activeElement);
+      const next = current === -1 ? (event.shiftKey ? items.length - 1 : 0) :
+        (current + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      focus(items[next] ?? resume);
+    }, true);
+    return {
+      remember() { previous = document.activeElement; },
+      show(next, restore) {
+        if (open === next) return;
+        open = next;
+        if (open) focus(resume);
+        else if (restore) focus(usable(previous) ? previous : fallback(previous));
+      },
+    };
+  }
+
+  function watchForGame() {
+    const root = document.documentElement;
+    const readyPanel = () => document.querySelector('[data-ga-run-ready]');
+    const ownsFlow = () => root.dataset.gaFlow === 'off' ||
+      [...document.querySelectorAll('[data-ga-ui="start"]')].some((start) => !readyPanel()?.contains(start));
+    let api, controls;
+    let state, history;
+    let recorded = false;
+    let lastFrame, frameTime, frozenAt;
+    let frozenDuration = 0;
+    let inFrame = false;
+    // Convert input timestamps to the same time base as the wrapped animation frames.
+    const playTime = (now = performance.now()) => Math.max(0, (frozenAt ?? now) - frozenDuration);
+    const requestFrame = window.requestAnimationFrame;
+    // One native request per callback preserves cancellation and ordering. All callbacks
+    // in a frame see the same timestamp, even if one of them pauses or resumes the game.
+    const runFrame = (callback) => requestFrame.call(window, (now) => {
+      if (now !== lastFrame) {
+        frameTime = playTime(now);
+        lastFrame = now;
+      }
+      inFrame = true;
+      try { callback(frameTime); }
+      finally { inFrame = false; }
+      if (state === 'playing' && api) {
+        const outcome = api.status();
+        if (outcome !== 'playing') finish(outcome, true);
+      }
+    });
+    if (!ownsFlow()) {
+      window.GAPlayTime = playTime;
+      if (requestFrame) window.requestAnimationFrame = runFrame;
+    }
+
+    function setState(next) {
+      if (state === next) return;
+      const now = performance.now();
+      // Let result-screen animations finish. Count frozen time even if no animation frame ran.
+      if (next === 'ready' || next === 'paused') frozenAt ??= now;
+      else if (frozenAt !== undefined) {
+        frozenDuration += now - frozenAt;
+        frozenAt = undefined;
+      }
+      state = next;
+      root.dataset.gaState = next;
+      controls.show(next);
+      window.dispatchEvent(new Event('ga:run-state'));
+    }
+
+    const wrapped = new WeakSet();
+    let resetArgs;
+    let flowReset = false;
+    // The flow's own Reset returns to Ready. A reset from the game or an agent starts a fresh round
+    // in place, so a game's own Play or Retry control keeps working during and after a run.
+    function restart() {
+      flowReset = true;
+      try { api.reset(...(resetArgs ?? [api.state().seed])); }
+      finally { flowReset = false; }
+    }
+    function finish(outcome, complete) {
+      if (resultOutcomes.has(outcome)) {
+        history ??= createRunHistory();
+        if (complete && !recorded) {
+          history.record(outcome, api.state());
+          recorded = true;
+        }
+        history.show();
+      }
+      if (controls) setState('ended');
+    }
+    function bind(game, managed) {
+      if (wrapped.has(game)) return;
+      wrapped.add(game);
+      const { step, reset, restore, withoutNotifications } = game;
+      let probing = false;
+      if (withoutNotifications) game.withoutNotifications = function (run) {
+        const previous = probing;
+        probing = true;
+        try { return withoutNotifications.call(this, run); }
+        finally { probing = previous; }
+      };
+      game.step = function (...args) {
+        if (game !== api || probing) return step.apply(this, args);
+        if (managed && (state === 'paused' || (state === 'ready' && inFrame))) return false;
+        const result = step.apply(this, args);
+        if (result) {
+          if (managed && state === 'ready') setState('playing');
+          const outcome = game.status();
+          if (outcome !== 'playing') finish(outcome, true);
+        }
+        return result;
+      };
+      game.reset = function (...args) {
+        const result = reset.apply(this, args);
+        if (game === api && !probing) {
+          resetArgs = args;
+          recorded = false;
+          history?.hide();
+          if (managed) setState(flowReset || state === 'ready' || state === 'paused' ? 'ready' : 'playing');
+        }
+        return result;
+      };
+      if (restore) game.restore = function (...args) {
+        const result = restore.apply(this, args);
+        if (game === api && !probing) {
+          const outcome = game.status();
+          if (outcome !== 'playing') finish(outcome, false);
+          else {
+            history?.hide();
+            if (managed && state === 'ended') setState('playing');
+          }
+        }
+        return result;
+      };
+    }
+
+    Object.defineProperty(window, '__GA__', {
+      configurable: true, enumerable: true,
+      get: () => api,
+      set(game) {
+        if (api === game) return;
+        api = game;
+        if (!game || typeof game.step !== 'function' || typeof game.reset !== 'function') return;
+        if (!controls) {
+          // Markup may have been parsed after the kernel script, before publication.
+          if (ownsFlow()) {
+            if (window.requestAnimationFrame === runFrame) window.requestAnimationFrame = requestFrame;
+            if (window.GAPlayTime === playTime) delete window.GAPlayTime;
+            bind(game, false);
+            Object.defineProperty(window, '__GA__', { value: game, writable: true, configurable: true, enumerable: true });
+            return;
+          }
+          controls = flowControls(setState, restart, readyPanel());
+          if (!document.querySelector('[data-ga-turn]')) root.dataset.gaTurn = 'turn';
+        }
+        resetArgs = undefined;
+        recorded = false;
+        history?.hide();
+        bind(game, true);
+        setState('ready');
+      },
+    });
+  }
+
+  function flowControls(setState, restart, authoredReady) {
+    const root = document.documentElement;
+    const host = document.createElement('div');
+    host.dataset.gaFlowControls = '';
+    adoptStyle(`
+      [data-ga-flow-controls] { display: contents; }
+      /* An open run panel is modal: a near-clear backdrop marks the scene behind it as inert. In play the host has no box. */
+      [data-ga-flow-controls]:has(> .ga-panel:not([hidden])) { display: block; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; background: rgba(0,0,0,0.01); }
+      [data-ga-flow-controls] > :is(.ga-panel, button) { z-index: 2147483647; }
+      [data-ga-flow-controls] [hidden] { display: none !important; }
+      [data-ga-flow-controls] .ga-panel {
+        position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+        box-sizing: border-box; margin: 0; width: min(24rem, 92vw); max-height: 86dvh; overflow: auto;
+        padding: var(--ga-space-lg, 1rem); background: var(--ga-surface, revert); color: var(--ga-ink, revert);
+        pointer-events: auto; overflow-wrap: anywhere;
+      }
+      [data-ga-flow-controls] :is(h2, p) { margin: 0 0 var(--ga-space-md, .75rem); }
+      [data-ga-run-ready][hidden], #pause[hidden], #end-reset[hidden] { display: none !important; }
+      [data-ga-flow-controls] button { min-height: 44px; min-width: 44px; pointer-events: auto; }
+      [data-ga-flow-controls] button + button { margin-inline-start: var(--ga-space-sm, .5rem); }
+      [data-ga-flow-controls] > button { position: fixed; inset-inline-end: var(--ga-space-sm, .5rem); top: 25%; }
+    `);
+
+    function element(tag, parent) {
+      const el = document.createElement(tag);
+      parent.append(el);
+      return el;
+    }
+    function panel() {
+      const el = element('dialog', host);
+      el.className = 'ga-panel';
+      el.setAttribute('aria-modal', 'true');
+      el.open = true;
+      return el;
+    }
+    function button(parent, name, action, existing) {
+      const el = existing ?? element('button', parent);
+      el.type = 'button';
+      el.classList.add('ga-button');
+      el.dataset.gaUi = name;
+      el.addEventListener('click', (event) => {
+        if (name === 'pause' && existing) event.stopImmediatePropagation();
+        else event.stopPropagation();
+        action();
+      }, { capture: name === 'pause' && Boolean(existing) });
+      return el;
+    }
+    const play = () => setState('playing');
+    const pause = button(host, 'pause', () => setState('paused'), document.querySelector('button#pause'));
+    const ready = authoredReady ?? panel();
+    const title = ready.querySelector('h2') ?? element('h2', ready);
+    const goal = ready.querySelector('[data-ga-goal]') ?? element('p', ready);
+    const rules = ready.querySelector('#rules') ?? element('p', ready);
+    const start = button(ready, 'start', play, ready.querySelector('[data-ga-ui="start"]'));
+    const menu = authoredReady ? document.querySelector('#menu') : panel();
+    const heading = menu.querySelector('h2') ?? element('h2', menu);
+    const resume = button(menu, 'resume', play, menu.querySelector('[data-ga-ui="resume"]'));
+    const reset = button(menu, 'reset', restart, menu.querySelector('[data-ga-ui="reset"]'));
+    const endReset = button(host, 'reset', restart, authoredReady && document.querySelector('#end-reset'));
+    const focus = pauseFocus(menu, resume, () => pause);
+    for (const dialog of [ready, menu]) {
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+    }
+    (document.body || root).append(host);
+
+    const strings = {
+      en: { title: 'Ready to play', goal: 'Follow the prompts in the game.',
+        first: 'Choose Start to begin.',
+        start: 'Start', pause: 'Pause', heading: 'Paused', resume: 'Resume', reset: 'Restart', endReset: 'Back to start' },
+      zh: { title: '准备开始', goal: '跟随游戏提示完成目标。',
+        first: '选择「开始」进入游戏。',
+        start: '开始', pause: '暂停', heading: '已暂停', resume: '继续', reset: '重来', endReset: '返回开始' },
+    };
+    const sourceTitle = [...document.querySelectorAll('[data-ga-copy="title"]')].find((el) => !ready.contains(el));
+    const sourceGoal = [...document.querySelectorAll('[data-ga-goal], #goal, #brief')].find((el) => !ready.contains(el));
+    function translate() {
+      const copy = /^zh/i.test(root.lang) ? strings.zh : strings.en;
+      title.textContent = sourceTitle?.textContent.trim() || document.title || copy.title;
+      goal.textContent = sourceGoal?.textContent.trim() || copy.goal;
+      rules.textContent = copy.first;
+      for (const [key, el] of Object.entries({ start, pause, heading, resume, reset })) {
+        if (el.textContent !== copy[key]) el.textContent = copy[key];
+      }
+      endReset.textContent = copy.endReset;
+      ready.setAttribute('aria-label', title.textContent);
+      menu.setAttribute('aria-label', heading.textContent);
+    }
+    const observer = new MutationObserver(translate);
+    observer.observe(root, { attributes: true, attributeFilter: ['lang'] });
+    for (const source of [sourceTitle, sourceGoal, document.querySelector('title')]) {
+      if (source) observer.observe(source, { childList: true, subtree: true, characterData: true });
+    }
+    translate();
+
+    const allowed = '[data-ga-ui="start"], [data-ga-ui="pause"], [data-ga-ui="resume"], [data-ga-ui="reset"], [data-ga-locale-switch], #mute, #sound, .toggles';
+    function gate(event) {
+      const state = root.dataset.gaState;
+      const control = event.target.closest?.(allowed);
+      let action;
+      if (event.type === 'keydown' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        if (event.key === 'Escape' && state === 'playing') action = () => setState('paused');
+        if (event.key === 'Escape' && state === 'paused') action = play;
+        if (event.key.toLowerCase() === 'r' && state === 'paused') action = () => reset.click();
+        if (event.key.toLowerCase() === 'r' && state === 'ended') action = restart;
+        if ((event.key === 'Enter' || event.key === ' ') && state === 'ready' && (!control || control === start)) action = play;
+      }
+      if (action) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!event.repeat) action();
+      } else if (state === 'ready' || state === 'paused') {
+        // Keep native menu navigation available while blocking gameplay listeners.
+        const menuField = state === 'paused' && event.target.closest?.('input, select, label') && menu.contains(event.target);
+        if (menuField) return;
+        if (event.type === 'keydown' || !control) {
+          if (!control && event.key !== 'Tab') event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }
+    }
+    for (const type of ['keydown', 'pointerdown', 'click']) window.addEventListener(type, gate, true);
+
+    return {
+      show(state) {
+        if (state === 'paused') focus.remember();
+        if (state === 'playing' && (ready.contains(document.activeElement) || menu.contains(document.activeElement))) {
+          document.activeElement.blur();
+        }
+        ready.hidden = state !== 'ready';
+        menu.hidden = state !== 'paused';
+        pause.hidden = state !== 'playing';
+        endReset.hidden = state !== 'ended';
+        focus.show(state === 'paused', state === 'playing');
+        if (state === 'ready') start.focus({ preventScroll: true });
+      },
+    };
+  }
+})();
+
+</script>
+<script>
+// Pure rules for The Lantern Cat's Seals. No DOM, no Math.random, no Date.
+// A door seal opens when a meaning part (radical) and a component form a real character whose
+// whole meaning fits the door's need. Character data: Make Me a Hanzi dictionary.txt
+// (design/sources/makemeahanzi-dictionary-excerpt.txt). Components are spent; radicals are not.
+(() => {
+  // char: [radical, component, pinyin, english]
+  const CHARS = {
+    '河': ['氵', '可', 'hé', 'river'], '湖': ['氵', '胡', 'hú', 'lake'], '海': ['氵', '每', 'hǎi', 'sea'],
+    '江': ['氵', '工', 'jiāng', 'large river'], '池': ['氵', '也', 'chí', 'pool, pond'],
+    '洗': ['氵', '先', 'xǐ', 'to wash'], '清': ['氵', '青', 'qīng', 'clean, clear'],
+    '汤': ['氵', '昜', 'tāng', 'soup'], '酒': ['氵', '酉', 'jiǔ', 'wine'], '汗': ['氵', '干', 'hàn', 'sweat'],
+    '法': ['氵', '去', 'fǎ', 'law, method'], '注': ['氵', '主', 'zhù', 'to concentrate'],
+    '活': ['氵', '舌', 'huó', 'to live'], '没': ['氵', '殳', 'méi', 'not, none'],
+    '林': ['木', '木', 'lín', 'grove, forest'], '树': ['木', '对', 'shù', 'tree'], '桥': ['木', '乔', 'qiáo', 'bridge'],
+    '椅': ['木', '奇', 'yǐ', 'chair'], '机': ['木', '几', 'jī', 'machine'],
+    '休': ['亻', '木', 'xiū', 'to rest'], '你': ['亻', '尔', 'nǐ', 'you'], '他': ['亻', '也', 'tā', 'he'],
+    '们': ['亻', '门', 'men', 'plural marker'], '住': ['亻', '主', 'zhù', 'to live (in a place)'],
+    '体': ['亻', '本', 'tǐ', 'body'], '信': ['亻', '言', 'xìn', 'letter, to trust'], '作': ['亻', '乍', 'zuò', 'to make'],
+    '吃': ['口', '乞', 'chī', 'to eat'], '喝': ['口', '曷', 'hē', 'to drink'], '叫': ['口', '丩', 'jiào', 'to shout, to call'],
+    '吗': ['口', '马', 'ma', 'question particle'], '唱': ['口', '昌', 'chàng', 'to sing'], '听': ['口', '斤', 'tīng', 'to listen'],
+    '她': ['女', '也', 'tā', 'she'], '妈': ['女', '马', 'mā', 'mother'], '好': ['女', '子', 'hǎo', 'good'],
+    '请': ['讠', '青', 'qǐng', 'please, to ask'], '晴': ['日', '青', 'qíng', 'sunny'],
+  };
+  // What each door needs, and which whole characters satisfy it.
+  const NEEDS = {
+    flood: ['河', '湖', '海', '江', '池'], wash: ['洗', '清'], hungry: ['汤', '酒', '吃', '喝'],
+    guard: ['你', '他', '她'], grove: ['林', '树'], gap: ['桥'], rest: ['休', '椅'], bell: ['叫', '唱'],
+    shrine: ['妈', '她'], sun: ['晴'], ask: ['请'], house: ['住'],
+  };
+  const ROOMS = [
+    { radicals: ['氵', '木', '亻'], doors: ['flood', 'grove', 'guard', 'rest'], traps: ['去', '舌'] },
+    { radicals: ['氵', '木', '亻', '口'], doors: ['flood', 'hungry', 'bell', 'guard', 'wash'], traps: ['主', '马'] },
+    { radicals: ['氵', '木', '亻', '口', '女'], doors: ['shrine', 'rest', 'flood', 'hungry', 'grove'], traps: ['殳', '本'] },
+    { radicals: ['氵', '木', '亻', '口', '女', '讠', '日'], doors: ['ask', 'sun', 'wash', 'guard', 'bell'], traps: ['去', '斤'] },
+    { radicals: ['氵', '木', '亻', '口', '女', '讠', '日'], doors: ['house', 'flood', 'shrine', 'sun', 'hungry', 'gap'], traps: ['干', '门'] },
+  ];
+  const SHARED = new Set(['也', '青', '主', '马', '木']);
+  const STAIR_COST = 2, ALCOVE_COST = 1, WRONG_COST = 1;
+  const lookup = (rad, comp) => Object.keys(CHARS).find((c) => CHARS[c][0] === rad && CHARS[c][1] === comp) ?? null;
+  const fits = (need, ch) => NEEDS[need].includes(ch);
+  const room = (S) => ROOMS[S.room];
+  const need = (S) => S.doors[S.door]?.need;
+  // Can the remaining doors (from index `from`) all be opened with this satchel and these radicals?
+  function solvable(needs, satchel, radicals) {
+    if (!needs.length) return true;
+    const [first, ...rest] = needs;
+    for (const ch of NEEDS[first]) {
+      const [rad, comp] = CHARS[ch];
+      const i = satchel.indexOf(comp);
+      if (!radicals.includes(rad) || i < 0) continue;
+      const next = satchel.slice(); next.splice(i, 1);
+      if (solvable(rest, next, radicals)) return true;
+    }
+    return false;
+  }
+
+  function dealRoom(S, t) {
+    const R = room(S);
+    const usable = (ch) => R.radicals.includes(CHARS[ch][0]);
+    // Prefer solutions on shared components, so the same tile is wanted by more than one door.
+    const comps = [];
+    for (const n of R.doors) {
+      const options = NEEDS[n].filter(usable);
+      const shared = options.filter((ch) => SHARED.has(CHARS[ch][1]) && !comps.includes(CHARS[ch][1]));
+      const ch = shared.length && t.chance(0.85) ? t.pick(shared) : t.pick(options);
+      comps.push(CHARS[ch][1]);
+    }
+    // One tempting extra: a component that also fits an early door but is already promised later.
+    const tempt = R.doors.flatMap((n) => NEEDS[n].filter(usable).map((ch) => CHARS[ch][1])).filter((c) => !comps.includes(c));
+    if (tempt.length) comps.push(t.pick(tempt));
+    comps.push(...R.traps);
+    // Shuffle deterministically.
+    for (let i = comps.length - 1; i > 0; i--) { const j = t.int(0, i); [comps[i], comps[j]] = [comps[j], comps[i]]; }
+    S.satchel = comps;
+    S.doors = R.doors.map((n, i) => ({ id: `door-${S.room}-${i}`, need: n, opened: null }));
+    S.door = 0;
+    S.alcove = { comp: t.pick(comps.filter((c) => !R.traps.includes(c))), used: false };
+    S.slot = { rad: null, comp: null };
+  }
+
+  function resolve(S, t) {
+    const { rad, comp } = S.slot;
+    const ch = lookup(rad, comp);
+    const n = need(S);
+    S.slot = { rad: null, comp: null };
+    if (ch && fits(n, ch)) {
+      S.satchel.splice(S.satchel.indexOf(comp), 1);
+      const d = S.doors[S.door];
+      d.opened = ch;
+      S.built.push(ch);
+      S.events.push({ kind: 'open', at: d.id, char: ch, need: n });
+      S.line = 'mo.open';
+      advance(S, t);
+    } else {
+      if (S.room > 0) S.oil -= WRONG_COST;
+      S.water = Math.min(3, S.water + 1);
+      S.misses += 1;
+      S.events.push({ kind: 'reject', at: S.doors[S.door].id, char: ch, rad, comp, need: n, reason: ch ? 'nofit' : 'nochar' });
+      S.line = ch ? 'mo.nofit' : 'mo.nochar';
+    }
+  }
+  function advance(S, t) {
+    S.water = 0;
+    S.door += 1;
+    if (S.door >= S.doors.length) {
+      S.events.push({ kind: 'room', at: `room-${S.room}` });
+      S.room += 1;
+      if (S.room < ROOMS.length) { dealRoom(S, t); S.oil = Math.min(S.maxOil, S.oil + 1); S.line = 'mo.room'; }
+    }
+  }
+
+  window.GAME_RULES = {
+    CHARS, NEEDS, ROOMS, lookup, fits,
+    init(seed, t) {
+      const S = { room: 0, oil: 7, maxOil: 9, water: 0, misses: 0, stairs: 0, built: [], events: [], line: 'mo.start', lastAction: null };
+      dealRoom(S, t);
+      return S;
+    },
+    actions(S) {
+      if (S.room >= ROOMS.length) return [];
+      const acts = room(S).radicals.map((r) => ({ id: `rad-${r}`, type: 'rad', at: `rad-${r}` }));
+      for (const c of [...new Set(S.satchel)]) acts.push({ id: `comp-${c}`, type: 'comp', at: `comp-${c}` });
+      if (S.slot.rad || S.slot.comp) acts.push({ id: 'clear', type: 'clear', at: 'seal' });
+      acts.push({ id: 'stair', type: 'stair', idle: true });
+      if (!S.alcove.used && S.oil > ALCOVE_COST) acts.push({ id: 'alcove', type: 'alcove', at: 'alcove' });
+      return acts;
+    },
+    apply(S, a, t) {
+      S.events = [];
+      S.lastAction = a.id;
+      if (a.id.startsWith('rad-')) {
+        S.slot.rad = a.id.slice(4);
+        S.line = 'mo.rad';
+      } else if (a.id.startsWith('comp-')) {
+        S.slot.comp = a.id.slice(5);
+        S.line = 'mo.comp';
+      } else if (a.id === 'clear') {
+        S.slot = { rad: null, comp: null };
+        S.line = 'mo.clear';
+      } else if (a.id === 'stair') {
+        if (S.room > 0) S.oil -= STAIR_COST; S.stairs += 1;
+        S.slot = { rad: null, comp: null };
+        S.events.push({ kind: 'stair', at: S.doors[S.door].id });
+        S.line = 'mo.stair';
+        advance(S, t);
+      } else if (a.id === 'alcove') {
+        S.oil -= ALCOVE_COST; S.alcove.used = true; S.satchel.push(S.alcove.comp);
+        S.events.push({ kind: 'alcove', at: 'alcove', comp: S.alcove.comp });
+        S.line = 'mo.alcove';
+      }
+      if (S.slot.rad && S.slot.comp) resolve(S, t);
+    },
+    status(S) {
+      if (S.room >= ROOMS.length) return 'won';
+      if (S.oil <= 0) return 'lost';
+      return 'playing';
+    },
+    phase(S) { return `room-${Math.min(S.room, ROOMS.length - 1) + 1}`; },
+    progress(S) {
+      const total = ROOMS.reduce((n, r) => n + r.doors.length, 0);
+      const done = ROOMS.slice(0, S.room).reduce((n, r) => n + r.doors.length, 0) + (S.room < ROOMS.length ? S.door : 0);
+      return done / total;
+    },
+    need, solvable,
+    // K1: the whole character must fit the need (not just its meaning part).
+    // K2: do not spend a component a later door needs when another fitting one is in the satchel.
+    tags(S, a) {
+      if (!a.id.startsWith('comp-') && !a.id.startsWith('rad-')) return [];
+      const rad = a.id.startsWith('rad-') ? a.id.slice(4) : S.slot.rad;
+      const comp = a.id.startsWith('comp-') ? a.id.slice(5) : S.slot.comp;
+      if (!rad || !comp) return [];
+      const ch = lookup(rad, comp);
+      const n = need(S);
+      if (!ch || !fits(n, ch)) return ['K1:violate'];
+      const rest = S.doors.slice(S.door + 1).map((d) => d.need);
+      const after = S.satchel.slice(); after.splice(after.indexOf(comp), 1);
+      const tags = ['K1:follow'];
+      const couldAvoid = NEEDS[n].some((alt) => {
+        const [r2, c2] = CHARS[alt];
+        const i = S.satchel.indexOf(c2);
+        if (alt === ch || i < 0 || !room(S).radicals.includes(r2)) return false;
+        const other = S.satchel.slice(); other.splice(i, 1);
+        return solvable(rest, other, room(S).radicals);
+      });
+      tags.push(!solvable(rest, after, room(S).radicals) && couldAvoid ? 'K2:violate' : 'K2:follow');
+      return tags;
+    },
+    env: {
+      observe(S) {
+        const done = S.room >= ROOMS.length;
+        return {
+          room: Math.min(S.room, ROOMS.length - 1) + 1, rooms: ROOMS.length, oil: S.oil,
+          door: done ? 0 : S.door + 1, need: done ? null : need(S),
+          upcoming: done ? [] : S.doors.slice(S.door + 1).map((d) => d.need),
+          radicals: done ? [] : room(S).radicals.slice(),
+          satchel: S.satchel.slice(), slot: { ...S.slot },
+          alcove: S.alcove.used ? null : S.alcove.comp,
+        };
+      },
+      task({ difficulty }) { return { oil: [9, 7, 6][difficulty - 1] }; },
+      setup(S, { spec }) { S.oil = spec.oil; S.maxOil = spec.oil + 2; },
+      verify(S) {
+        const outcome = window.GAME_RULES.status(S);
+        return { success: outcome === 'won', outcome, score: S.oil + S.built.length };
+      },
+      counterfactual(S) {
+        return [{ ...S, seed: (S.seed ^ 1) >>> 0 }, { ...S, _rng: (S._rng ^ 1) >>> 0 }];
+      },
+    },
+  };
+})();
+
+</script>
+<script>
+// Browser locale boot for a standalone package. Rules only emit stable message keys.
+(() => {
+  const requested = new URLSearchParams(location.search).get('lang');
+  const lang = (requested ?? document.documentElement.getAttribute('lang')) === 'zh-CN' ? 'zh-CN' : 'en';
+  document.documentElement.lang = lang;
+
+  window.GAI18n = Promise.resolve({"title": "The Lantern Cat's Seals", "subtitle": "Build characters to open the temple doors", "ready.goal": "Lead Mo through five sealed halls before the lantern oil runs out.", "ready.rules": "Pick a meaning stone, then a component stone, to build a character in the door seal. The door opens only if the whole character's meaning fits what the room needs. Components are used up; meaning stones are not. The first hall is a practice hall: mistakes cost no oil there.", "goal.room": "Hall {room}/5 · door {door}/{doors}", "hud.oil": "Lantern oil", "hud.warning": "Oil is low", "hud.radicals": "Meaning stones", "hud.components": "Component stones", "hud.next": "Next doors", "hud.pinyinOn": "Pinyin: on", "hud.pinyinOff": "Pinyin: off", "action.clear": "Take back", "action.stair": "Side stair (−2 oil)", "action.alcove": "Light alcove (−1 oil): take {comp}", "action.retry": "Play again", "need.flood": "The hall is flooded: build a word for a body of water", "need.wash": "A mossy statue: build a word for washing or clean", "need.hungry": "A hungry spirit: build a word for food, drink or eating", "need.guard": "A sleeping guard: build a word that names a person", "need.grove": "A dark, bare garden: build a word for trees", "need.gap": "A gap in the floor: build a word for a crossing", "need.rest": "Mo is tired: build a word for resting or a seat", "need.bell": "A silent stone bell-mouth: build a word for making a sound", "need.shrine": "A shrine to a mother: build a word for a woman or mother", "need.sun": "A dark courtyard: build a word for sunny weather", "need.ask": "A proud gatekeeper: build the polite word for asking", "need.house": "An empty house: build a word for living in a place", "short.flood": "water", "short.wash": "wash", "short.hungry": "food", "short.guard": "person", "short.grove": "trees", "short.gap": "cross", "short.rest": "rest", "short.bell": "sound", "short.shrine": "mother", "short.sun": "sun", "short.ask": "ask", "short.house": "dwell", "rad.氵": "water", "rad.木": "tree", "rad.亻": "person", "rad.口": "mouth", "rad.女": "woman", "rad.讠": "speech", "rad.日": "sun", "mo.start": "That seal wants something. Let's read the room.", "mo.rad": "A meaning stone in the left slot…", "mo.comp": "A component in the right slot…", "mo.clear": "Back in the satchel.", "mo.open": "It opened!", "mo.nofit": "Real, but not what this door needs.", "mo.nochar": "Those two stones don't make a character.", "mo.stair": "The long way round. My lantern dims.", "mo.alcove": "One more stone from the alcove.", "mo.room": "A new hall. Look at all its doors first.", "built": "{char} {pinyin} · “{meaning}”", "built.nopinyin": "{char} · “{meaning}”", "reject.nofit": "{char} means “{meaning}”: not {need}", "reject.nochar": "{rad} + {comp} is not a character", "ending.won": "All five halls are lit!", "ending.lost": "The lantern went out. The last door stayed sealed.", "ending.stats": "Characters built: {built} · Side stairs: {stairs} · Oil left: {oil}", "check.before": "Reading check (before)", "check.after": "Reading check (after)", "check.title.before": "Reading check — before you play", "check.title.after": "Reading check — after you played", "check.progress": "{n} of {total}: what does this character mean?", "check.done": "You got {score} of {total}.", "check.compare": "Before: {before}/{total} · After: {after}/{total}", "check.close": "Close", "check.needBefore": "Optional: take the 8-question check first, to compare after the run.", "check.haveBefore": "Before-play check: {before}/{total}", "goal.comp": "The meaning stone is in the seal. Now pick a component stone.", "goal.rad": "The component is in the seal. Now pick a meaning stone.", "preview.comp": "uses this stone if the door opens", "preview.rad": "meaning stones are never used up", "preview.stair": "skip this door", "preview.alcove": "one more stone", "hud.stones": "stone"})
+    .then((table) => {
+      function t(key, vars = {}) {
+        if (!Object.hasOwn(table, key)) throw new Error(`Missing ${lang} translation: ${key}`);
+        return table[key].replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`));
+      }
+
+      for (const element of document.querySelectorAll('[data-i18n]')) {
+        element.textContent = t(element.dataset.i18n);
+      }
+      for (const element of document.querySelectorAll('[data-i18n-label]')) {
+        element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+      }
+      return t;
+    });
+})();
+
+</script>
+<script>
+// View for The Lantern Cat's Seals: a pixel-art temple hall drawn on a 320x180 canvas and scaled
+// by whole numbers. Tiles, seal slots and doors are buttons placed on their world objects.
+(async function () {
+  const t = await window.GAI18n;
+  const R = window.GAME_RULES;
+  const K = window.GAKernel(R);
+  const params = new URLSearchParams(location.search);
+  const FAST = params.has('fast');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = () => FAST || reducedMotion.matches;
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('stage');
+  const g = canvas.getContext('2d');
+  const low = document.createElement('canvas');
+  low.width = 320; low.height = 180;
+  const p = low.getContext('2d');
+  const hotspots = $('hotspots'), slots = $('seal-slots'), bubbles = $('bubbles');
+  const radTray = $('radicals'), compTray = $('components'), hudActions = $('hud-actions');
+  const ceremony = $('ceremony'), goal = $('goal'), clock = $('clock'), oilMeter = $('oil');
+  const total = $('total'), warning = $('warning'), result = $('result'), pinyinBtn = $('pinyin');
+
+  const C = {
+    sky: '#3b5fb0', indigo: '#1c1a3a', stone: '#6b5a52', stoneD: '#4a3d3c', stoneL: '#8a7568',
+    moss: '#7fa83a', mossD: '#4d6b2a', gold: '#f2c230', goldD: '#b8862a', pink: '#e8708a',
+    magenta: '#a8327a', ink: '#141018', water: '#4fa3c7', waterD: '#2f6f99', skyD: '#2a4385',
+  };
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  let pinyin = store.get('lcs-pinyin') === 'on';
+  let reaction = null;
+  let revision = 0;
+  let moFrame;
+
+  // ---- camera: logical 320x180, integer-ish scale to fill the screen ----
+  const cam = { s: 1, ox: 0, oy: 0, W: 0, H: 0 };
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    cam.W = innerWidth; cam.H = innerHeight;
+    canvas.width = Math.round(cam.W * dpr); canvas.height = Math.round(cam.H * dpr);
+    canvas.style.width = `${cam.W}px`; canvas.style.height = `${cam.H}px`;
+    const fit = Math.min(cam.W / 320, cam.H / 180);
+    cam.s = fit >= 2 ? Math.floor(fit) : fit;
+    cam.ox = Math.round((cam.W - 320 * cam.s) / 2); cam.oy = Math.round((cam.H - 180 * cam.s) / 2);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.imageSmoothingEnabled = false;
+  }
+  const toScreen = (x, y) => ({ x: cam.ox + x * cam.s, y: cam.oy + y * cam.s });
+
+  // ---- pixel helpers ----
+  const rect = (x, y, w, h, c) => { p.fillStyle = c; p.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const dither = (x, y, w, h, c, every = 2, phase = 0) => {
+    p.fillStyle = c;
+    for (let j = 0; j < h; j++) for (let i = (j + phase) % every; i < w; i += every) p.fillRect(x + i, y + j, 1, 1);
+  };
+  const hash = (n) => { n = Math.imul(n ^ 0x9e3779b9, 2654435761); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; };
+  function sprite(map, x, y, pal, k = 1) {
+    map.forEach((row, j) => [...row].forEach((ch, i) => {
+      if (ch === '.') return;
+      rect(x + i * k, y + j * k, k, k, pal[ch]);
+    }));
+  }
+
+  const CAT = [
+    '..i.....i.......',
+    '..kk...kk.......',
+    '..kkk.kkk.......',
+    '..kkkkkkk.......',
+    '..kykkkyk.......',
+    '..kkkkkkk.......',
+    '...kkpkk........',
+    '...kkkkkb.......',
+    '..kkrkkkkb......',
+    '..kkrrkkkb......',
+    '..kkkrrkkb......',
+    '..kkkkrrkb......',
+    '..kkkkkkkb......',
+    '..kkkkkkkb...k..',
+    '..kkkkkkkb..kk..',
+    '..kk.kkkkb.kk...',
+    '..kk.kk.kk.k....',
+    '..kk.kk.kkkk....',
+    '..bk.bk.bkk.....',
+  ];
+  const ICONS = {
+    flood: ['........', '.b...b..', 'bwb.bwb.', 'w.bwb.bw', '........', '.b...b..', 'bwb.bwb.', 'w.bwb.bw'],
+    wash: ['...w....', '..www...', '..www...', '...w....', '.gggg...', '.g..g...', '.gggg...', 'gggggg..'],
+    hungry: ['.w.w.w..', '..w.w...', '........', 'gggggggg', '.gggggg.', '.gggggg.', '..gggg..', '........'],
+    guard: ['...gg...', '..gggg..', '...gg...', '.gggggg.', 'g.gggg.g', '..g..g..', '..g..g..', '.gg..gg.'],
+    grove: ['...m....', '..mmm...', '.mmmmm..', 'mmmmmmm.', '...g....', '...g....', '...g....', '..ggg...'],
+    gap: ['gggg..gg', 'gggg..gg', 'ggg....g', 'ggg....g', 'gg......', 'gg......', 'g.......', 'g.......'],
+    rest: ['........', '........', 'gggggggg', 'gggggggg', '.g....g.', '.g....g.', '.g....g.', '........'],
+    bell: ['...gg...', '..gggg..', '.gggggg.', '.gggggg.', '.gggggg.', 'gggggggg', '...ww...', '........'],
+    shrine: ['...p....', '..ppp...', '...p....', '..ggg...', '.ggggg..', '..ggg...', '.ggggg..', 'ggggggg.'],
+    sun: ['g..g..g.', '.g.g.g..', '..ggg...', 'gggggggg', '..ggg...', '.g.g.g..', 'g..g..g.', '........'],
+    ask: ['.gg..gg.', 'g..gg..g', 'g......g', '.g....g.', '..g..g..', '...gg...', '........', '........'],
+    house: ['...gg...', '..gggg..', '.gggggg.', 'gggggggg', '.g.gg.g.', '.g.gg.g.', '.g....g.', '.gggggg.'],
+  };
+  function icon(need, x, y, lit) {
+    const pal = { b: lit ? C.water : C.stoneD, w: lit ? '#d8eef6' : C.stoneL, g: lit ? C.gold : C.stoneD,
+      m: lit ? C.moss : C.stoneD, p: lit ? C.pink : C.stoneD };
+    sprite(ICONS[need], x, y, pal, 2);
+  }
+
+  // ---- world layout (logical px) ----
+  const DOOR = { x: 196, y: 52, w: 56, h: 76 };
+  const SEAL = { x: 224, y: 86, r: 24 };
+  const STAIR = { x: 272, y: 96, w: 36, h: 32 };
+  const ALCOVE = { x: 18, y: 74, w: 26, h: 34 };
+  const MO = { x: 96, y: 128 };
+
+  function drawBackdrop(now) {
+    rect(0, 0, 320, 180, C.indigo);
+    // back wall of stone blocks
+    for (let row = 0; row < 9; row++) for (let col = -1; col < 22; col++) {
+      const x = col * 16 + (row % 2) * 8, y = 8 + row * 14;
+      const h = hash(row * 31 + col);
+      rect(x, y, 15, 13, h < 0.33 ? C.stoneD : h < 0.8 ? C.stone : C.stoneL);
+      rect(x, y + 12, 15, 1, C.stoneD);
+      if (h > 0.6) rect(x + 3 + (h * 9 | 0), y + 4, 1, 1, C.stoneD);
+      if (h > 0.85) dither(x + 1, y + 1, 6, 3, C.mossD, 2, row);
+    }
+    // moon window showing night sky
+    const mx = 140, my = 36, mr = 22;
+    for (let j = -mr; j <= mr; j++) {
+      const w = Math.floor(Math.sqrt(mr * mr - j * j));
+      rect(mx - w, my + j, 2 * w, 1, j < -8 ? C.skyD : C.sky);
+    }
+    rect(mx + 6, my - 12, 5, 5, '#e9e2c4'); rect(mx + 7, my - 13, 3, 1, '#e9e2c4');
+    dither(mx - 20, my + 6, 40, 14, C.mossD, 2, 1); dither(mx - 18, my + 10, 36, 10, C.moss, 3, 0);
+    // rim of the window
+    for (let a = 0; a < 64; a++) { const th = a / 64 * Math.PI * 2; rect(mx + Math.cos(th) * (mr + 1), my + Math.sin(th) * (mr + 1), 2, 2, C.stoneL); }
+    // hanging foliage along the top edge, gently swaying
+    const sway = still() ? 0 : Math.round(Math.sin(now / 900));
+    for (let i = 0; i < 320; i += 3) {
+      const h = hash(i * 7);
+      const len = 4 + (h * 18 | 0) * (i < 70 || i > 250 ? 1 : 0.4);
+      for (let j = 0; j < len; j++) rect(i + (j > len / 2 ? sway : 0), j, 2, 1, (i + j) % 7 === 0 ? C.gold : (i + j) % 3 ? C.mossD : C.moss);
+    }
+    // pillars
+    for (const px of [58, 176, 262]) {
+      rect(px, 10, 10, 118, C.stoneD); rect(px + 1, 10, 3, 118, C.stone); rect(px + 8, 10, 1, 118, C.sky);
+      rect(px - 2, 8, 14, 4, C.stoneL);
+    }
+    // floor
+    for (let i = 0; i < 20; i++) { rect(i * 16, 128, 15, 22, hash(i + 99) > 0.5 ? C.stone : C.stoneD); rect(i * 16, 128, 15, 1, C.stoneL); }
+    // satchel ledge
+    rect(0, 150, 320, 30, '#2a2236'); rect(0, 150, 320, 2, C.stoneL); dither(0, 152, 320, 2, C.indigo, 2, 0);
+    // flowers and mushrooms in the corners (from the reference)
+    for (const [fx, fy] of [[4, 120], [10, 124], [302, 118], [310, 123]]) { rect(fx, fy, 4, 3, '#d8434a'); rect(fx + 1, fy, 1, 1, '#f3d9c4'); rect(fx + 1, fy + 3, 2, 5, '#e9e2c4'); }
+    dither(286, 112, 30, 16, C.moss, 2, 0); dither(0, 114, 26, 14, C.moss, 2, 1);
+  }
+
+  function drawDoor(S, now) {
+    const d = S.doors[S.door];
+    if (!d) return;
+    const open = reaction?.kind === 'open' && reaction.age(now) < 1;
+    // arch
+    rect(DOOR.x - 4, DOOR.y - 6, DOOR.w + 8, DOOR.h + 6, C.stoneL);
+    rect(DOOR.x, DOOR.y, DOOR.w, DOOR.h, open ? C.gold : '#120f22');
+    for (let i = 0; i < 6; i++) rect(DOOR.x + 2 + i * 9, DOOR.y + 2, 1, DOOR.h - 2, open ? C.goldD : '#1f1a33');
+    // seal disc
+    const spin = open && !still() ? reaction.age(now) * Math.PI * 2 : 0;
+    const shake = reaction?.kind === 'reject' && !still() && reaction.age(now) < 0.5 ? Math.round(Math.sin(now / 20) * 2) : 0;
+    const cx = SEAL.x + shake, cy = SEAL.y;
+    for (let j = -SEAL.r; j <= SEAL.r; j++) {
+      const w = Math.floor(Math.sqrt(SEAL.r * SEAL.r - j * j));
+      rect(cx - w, cy + j, 2 * w, 1, j < -SEAL.r / 2 ? C.stoneL : j > SEAL.r / 2 ? C.stoneD : C.stone);
+    }
+    for (let a = 0; a < 48; a++) {
+      const th = a / 48 * Math.PI * 2 + spin;
+      rect(cx + Math.cos(th) * (SEAL.r - 2), cy + Math.sin(th) * (SEAL.r - 2), 1, 1, a % 4 ? C.stoneD : C.goldD);
+    }
+    icon(d.need, cx - 8, cy - 22, open);
+    // two carved slots
+    rect(cx - 15, cy - 2, 13, 14, '#2a2236'); rect(cx + 2, cy - 2, 13, 14, '#2a2236');
+    // cracks after a miss
+    if (S.water > 0 && d.need !== 'flood') for (let i = 0; i < S.water * 4; i++) rect(cx - 10 + i * 2, cy + 12 + (i % 3), 1, 1, C.ink);
+  }
+
+  function drawWater(S, now) {
+    const d = S.doors[S.door];
+    if (!d || d.need !== 'flood') return;
+    const level = 12 + S.water * 8;
+    const top = 150 - level;
+    const off = still() ? 0 : Math.floor(now / 160) % 4;
+    rect(0, top, 320, level, C.waterD);
+    for (let x = -4; x < 320; x += 8) rect(x + off, top, 4, 1, C.water);
+    dither(0, top + 2, 320, level - 2, C.water, 3, off);
+  }
+
+  function drawCorridor(S) {
+    const n = S.doors.length;
+    const x0 = 314 - n * 12, y0 = 12;
+    rect(x0 - 3, y0 - 3, n * 12 + 4, 18, '#120f22cc');
+    S.doors.forEach((d, i) => {
+      const x = x0 + i * 12;
+      const cur = i === S.door;
+      rect(x, y0, 10, 12, cur ? C.gold : d.opened ? C.goldD : i < S.door ? C.indigo : C.stoneD);
+      rect(x + 1, y0 + 1, 8, 10, d.opened ? '#3a2d18' : '#120f22');
+      const m = ICONS[d.need];
+      for (let j = 0; j < 8; j += 2) for (let k = 0; k < 8; k += 2) if (m[j][k] !== '.') rect(x + 1 + k / 2 * 2, y0 + 2 + j / 2 * 2, 1, 1, cur ? C.gold : C.stoneL);
+    });
+  }
+
+  function drawStair(S) {
+    for (let i = 0; i < 4; i++) rect(STAIR.x + i * 8, STAIR.y + 24 - i * 8, 36 - i * 8, 8, i % 2 ? C.stone : C.stoneL);
+    rect(STAIR.x + 30, STAIR.y - 6, 2, 30, C.stoneD);
+  }
+  function drawAlcove(S, now) {
+    rect(ALCOVE.x, ALCOVE.y, ALCOVE.w, ALCOVE.h, '#120f22'); rect(ALCOVE.x - 2, ALCOVE.y - 2, ALCOVE.w + 4, 2, C.stoneL);
+    const lit = S.alcove.used;
+    rect(ALCOVE.x + 10, ALCOVE.y + 4, 6, 8, lit ? C.gold : C.goldD);
+    if (lit) glow(ALCOVE.x + 13, ALCOVE.y + 8, 18, now);
+  }
+  function glow(x, y, r, now) {
+    const flick = still() ? 0 : Math.sin(now / 90) * 1.5;
+    for (const [k, a] of [[1, 0.08], [0.7, 0.1], [0.45, 0.14]]) {
+      p.globalAlpha = a; p.fillStyle = C.gold;
+      const rr = (r + flick) * k;
+      for (let j = -rr; j <= rr; j++) { const w = Math.floor(Math.sqrt(rr * rr - j * j)); p.fillRect(Math.round(x - w), Math.round(y + j), 2 * w, 1); }
+    }
+    p.globalAlpha = 1;
+  }
+
+  function drawMo(S, now) {
+    const st = K.api.status();
+    const age = reaction ? reaction.age(now) : 9;
+    let dy = still() ? 0 : Math.round(Math.sin(now / 400));
+    if (reaction?.kind === 'open' && age < 0.6 && !still()) dy = -Math.round(Math.sin(age / 0.6 * Math.PI) * 6);
+    if (st === 'won' && !still()) dy = -Math.abs(Math.round(Math.sin(now / 160) * 5));
+    const x = MO.x - 16, y = MO.y - 38 + dy;
+    const pal = { k: C.ink, i: C.indigo, y: st === 'lost' ? C.stoneD : C.gold, p: C.pink, r: '#7a4a2a', b: C.sky };
+    sprite(CAT, x, y, pal, 2);
+    // raised lantern on a staff
+    rect(x + 24, y - 10, 2, 30, '#7a4a2a');
+    const out = st === 'lost';
+    rect(x + 20, y - 22, 10, 12, out ? C.stoneD : C.gold); rect(x + 22, y - 24, 6, 2, C.goldD); rect(x + 22, y - 20, 6, 8, out ? C.indigo : '#fff1b8');
+    if (!out) glow(x + 25, y - 16, 32 + S.oil * 2, now);
+    const body = { ...toScreen(x + 4, y), width: 20 * cam.s, height: 38 * cam.s };
+    const root = toScreen(MO.x, MO.y);
+    moFrame = {
+      actor: { id: 'mo', kind: 'actor', layer: canvas, bounds: body, height: body.height,
+        face: { ...toScreen(x + 4, y + 2), width: 14 * cam.s, height: 12 * cam.s }, root, contact: { point: root, surface: root } },
+      life: { id: 'mo', role: 'player', x: body.x + body.width / 2, y: body.y, height: body.height,
+        state: st === 'won' ? 'celebrate' : st === 'lost' ? 'fail' : reaction && age < 0.7 ? (reaction.kind === 'reject' ? 'flinch' : 'work') : 'idle',
+        action: reaction?.id, revision },
+    };
+  }
+
+  function drawEnding(S, now) {
+    const st = K.api.status();
+    if (st === 'won') {
+      for (let i = 0; i < 12; i++) { const x = 10 + i * 27; rect(x, 30, 6, 8, C.gold); glow(x + 3, 34, 16, now); }
+    } else if (st === 'lost') {
+      p.globalAlpha = 0.55; rect(0, 0, 320, 150, C.indigo); p.globalAlpha = 1;
+    }
+  }
+
+  function draw(now) {
+    const S = K.S;
+    drawBackdrop(now);
+    if (S.room < R.ROOMS.length) { drawAlcove(S, now); drawStair(S); drawDoor(S, now); drawWater(S, now); drawCorridor(S); }
+    drawMo(S, now);
+    drawEnding(S, now);
+    g.fillStyle = C.indigo; g.fillRect(0, 0, cam.W, cam.H);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(low, cam.ox, cam.oy, 320 * cam.s, 180 * cam.s);
+    requestAnimationFrame(draw);
+  }
+
+  // ---- HTML controls on world objects ----
+  const word = (ch) => {
+    const [, , py, en] = R.CHARS[ch];
+    return t(pinyin ? 'built' : 'built.nopinyin', { char: ch, pinyin: py, meaning: en });
+  };
+  function place(el, x, y, w, h) {
+    const a = toScreen(x, y);
+    Object.assign(el.style, { left: `${a.x}px`, top: `${a.y}px`, width: `${w * cam.s}px`, height: `${h * cam.s}px` });
+  }
+  function actionButton(id, cls, label) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.dataset.gaAction = id;
+    if (label) b.setAttribute('aria-label', label);
+    return b;
+  }
+  function preview(b, key, delta, value) {
+    const pv = document.createElement('span');
+    pv.dataset.gaPreview = ''; pv.className = 'preview';
+    const d = document.createElement('span');
+    d.dataset.gaDelta = delta; d.dataset.gaValue = String(value);
+    d.textContent = `${value > 0 ? '+' : ''}${value} ${t(`hud.${delta}`)}`;
+    pv.append(d, ` · ${t(key)}`);
+    b.append(pv);
+  }
+  function layout() {
+    const S = K.S;
+    const st = K.api.status();
+    const legal = new Set(K.api.legalActions().map((a) => a.id));
+    hotspots.replaceChildren(); radTray.replaceChildren(); compTray.replaceChildren(); hudActions.replaceChildren(); slots.replaceChildren();
+    const playing = st === 'playing' && S.room < R.ROOMS.length;
+    document.body.dataset.state = st;
+    if (playing) {
+      const room = R.ROOMS[S.room];
+      const d = S.doors[S.door];
+      for (const r of room.radicals) {
+        const b = actionButton(`rad-${r}`, `tile rad${S.slot.rad === r ? ' chosen' : ''}`, `${r} ${t(`rad.${r}`)}`);
+        b.dataset.gaWorldObject = `rad-${r}`;
+        b.innerHTML = `<span class="glyph" lang="zh-CN">${r}</span><span class="sub">${t(`rad.${r}`)}</span>`;
+        if (!S.turn && r === '氵') b.dataset.gaPrompt = b.dataset.gaAction;
+        preview(b, 'preview.rad', 'oil', 0);
+        radTray.append(b);
+      }
+      const counts = {};
+      for (const c of S.satchel) counts[c] = (counts[c] || 0) + 1;
+      for (const [c, n] of Object.entries(counts)) {
+        const b = actionButton(`comp-${c}`, `tile comp${S.slot.comp === c ? ' chosen' : ''}`, c);
+        b.dataset.gaWorldObject = `comp-${c}`;
+        b.innerHTML = `<span class="glyph" lang="zh-CN">${c}</span>${n > 1 ? `<span class="count">×${n}</span>` : ''}`;
+        if (S.turn === 1 && S.slot.rad && !compTray.childElementCount) b.dataset.gaPrompt = 'comp';
+        preview(b, 'preview.comp', 'stones', -1);
+        compTray.append(b);
+      }
+      // seal slots show what is placed; the seal itself takes the stones back
+      const left = document.createElement('span'); left.className = 'slot'; left.lang = 'zh-CN'; left.textContent = S.slot.rad ?? '';
+      const right = document.createElement('span'); right.className = 'slot'; right.lang = 'zh-CN'; right.textContent = S.slot.comp ?? '';
+      place(left, SEAL.x - 15, SEAL.y - 2, 13, 14); place(right, SEAL.x + 2, SEAL.y - 2, 13, 14);
+      slots.append(left, right);
+      if (legal.has('clear')) {
+        const b = actionButton('clear', 'hotspot labelled', t('action.clear'));
+        b.innerHTML = `<span class="tag">${t('action.clear')} <span data-ga-limit="1/1">1/1</span></span>`;
+        b.dataset.gaWorldObject = 'seal';
+        place(b, SEAL.x - SEAL.r, SEAL.y - SEAL.r, SEAL.r * 2, SEAL.r * 2);
+        hotspots.append(b);
+      }
+      const needText = document.createElement('p');
+      needText.className = 'need';
+      needText.textContent = t(`need.${d.need}`);
+      place(needText, DOOR.x - 60, DOOR.y + DOOR.h - 2, DOOR.w + 120, 10);
+      needText.style.height = 'auto';
+      slots.append(needText);
+      if (legal.has('stair')) {
+        const b = actionButton('stair', 'ga-button', t('action.stair'));
+        b.textContent = t('action.stair');
+        preview(b, 'preview.stair', 'oil', S.room > 0 ? -2 : 0);
+        hudActions.append(b);
+      }
+      if (legal.has('alcove')) {
+        const label = t('action.alcove', { comp: S.alcove.comp });
+        const b = actionButton('alcove', 'hotspot labelled', label);
+        b.dataset.gaWorldObject = 'alcove';
+        b.innerHTML = `<span class="tag" lang="en">${label} <span data-ga-limit="1/1">1/1</span></span>`;
+        preview(b, 'preview.alcove', 'oil', -1);
+        place(b, ALCOVE.x, ALCOVE.y, ALCOVE.w, ALCOVE.h);
+        hotspots.append(b);
+      }
+      const next = document.createElement('p');
+      next.className = 'corridor';
+      next.textContent = `${t('hud.next')}: ${S.doors.slice(S.door).map((x) => t(`short.${x.need}`)).join(' → ')}`;
+      place(next, 160, 31, 154, 8); next.style.height = 'auto';
+      slots.append(next);
+    }
+    // speech bubble above Mo
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = reactionText() ?? t(S.line);
+    if (S.lastAction) bubble.dataset.gaConfirmed = S.lastAction;
+    const k = toScreen(MO.x, MO.y - 64);
+    bubble.style.top = `${k.y}px`;
+    bubble.hidden = st !== 'playing';
+    bubbles.replaceChildren(bubble);
+    const inset = bubble.offsetWidth / 2 + 6;
+    bubble.style.left = `${Math.max(inset, Math.min(k.x, cam.W - inset))}px`;
+
+    goal.textContent = !playing ? '' : S.slot.rad ? t('goal.comp', { rad: S.slot.rad }) : S.slot.comp ? t('goal.rad', { comp: S.slot.comp })
+      : t('goal.room', { room: S.room + 1, door: S.door + 1, doors: S.doors.length });
+    goal.hidden = !playing;
+    clock.textContent = ''; clock.hidden = true;
+    oilMeter.dataset.gaMax = S.maxOil; oilMeter.dataset.gaValue = S.oil;
+    oilMeter.dataset.gaLevel = S.oil <= 2 ? 'danger' : 'ok';
+    total.textContent = `${'●'.repeat(Math.max(0, S.oil))}${'○'.repeat(Math.max(0, S.maxOil - S.oil))}`;
+    total.setAttribute('aria-label', `${S.oil}/${S.maxOil}`);
+    warning.hidden = S.oil > 2 || !playing;
+    result.hidden = st === 'playing';
+    result.textContent = st === 'playing' ? '' : `${t(`ending.${st}`)} ${t('ending.stats', { built: S.built.length, stairs: S.stairs, oil: Math.max(0, S.oil) })}`;
+    if (st === 'lost') result.dataset.gaCause = 'oil'; else delete result.dataset.gaCause;
+    pinyinBtn.textContent = t(pinyin ? 'hud.pinyinOn' : 'hud.pinyinOff');
+    pinyinBtn.setAttribute('aria-pressed', String(pinyin));
+    if (st !== 'playing') {
+      const retry = document.createElement('button');
+      retry.className = 'ga-button'; retry.type = 'button';
+      retry.setAttribute('data-ga-restart', ''); retry.setAttribute('data-ga-ui', 'restart');
+      retry.textContent = t('action.retry');
+      const after = document.createElement('button');
+      after.className = 'ga-button'; after.type = 'button'; after.textContent = t('check.after');
+      after.addEventListener('click', () => openCheck('after'));
+      hudActions.replaceChildren(after, retry);
+    }
+  }
+  function reactionText() {
+    const e = reaction?.event;
+    if (!e) return null;
+    if (e.kind === 'open') return word(e.char);
+    if (e.kind === 'reject' && e.reason === 'nofit') return t('reject.nofit', { char: e.char, meaning: R.CHARS[e.char][3], need: t(`short.${e.need}`) });
+    if (e.kind === 'reject') return t('reject.nochar', { rad: e.rad, comp: e.comp });
+    return null;
+  }
+
+  document.body.addEventListener('pointerdown', (e) => e.target.closest('[data-ga-action]')?.setAttribute('aria-pressed', 'true'));
+  document.body.addEventListener('click', (e) => {
+    const id = e.target.closest('[data-ga-action]')?.getAttribute('data-ga-action');
+    if (e.target.closest('[data-ga-restart]')) K.api.reset(Number(params.get('seed')) || 1);
+    else if (id) K.api.step(id);
+  });
+  pinyinBtn.addEventListener('click', () => { pinyin = !pinyin; store.set('lcs-pinyin', pinyin ? 'on' : 'off'); layout(); });
+
+  // ---- events → staged reactions in the world ----
+  const audio = window.AudioContext ? new AudioContext() : null;
+  addEventListener('pointerdown', () => audio?.state === 'suspended' && audio.resume(), { once: true });
+  addEventListener('keydown', () => audio?.state === 'suspended' && audio.resume(), { once: true });
+  function tone(freqs, dur, type = 'sine', gain = 0.12) {
+    if (!audio || audio.state !== 'running') return;
+    const now = audio.currentTime;
+    freqs.forEach((f, i) => {
+      const o = audio.createOscillator(), v = audio.createGain();
+      o.type = type; o.frequency.value = f;
+      v.gain.setValueAtTime(0, now + i * 0.09); v.gain.linearRampToValueAtTime(gain, now + i * 0.09 + 0.01);
+      v.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + dur);
+      o.connect(v).connect(audio.destination); o.start(now + i * 0.09); o.stop(now + i * 0.09 + dur + 0.05);
+    });
+  }
+  const sound = {
+    clack: () => tone([180], 0.08, 'square', 0.05),
+    chime: () => tone([659, 784, 988, 1319], 0.9, 'sine', 0.1),
+    thud: () => tone([110, 82], 0.25, 'triangle', 0.14),
+    room: () => tone([523, 659, 784, 1047, 1319], 1.4, 'sine', 0.08),
+  };
+  K.on((ev, action) => {
+    if (ev !== 'step') { reaction = null; layout(); return; }
+    revision += 1;
+    const S = K.S;
+    const e = S.events.find((x) => ['open', 'reject', 'stair', 'alcove'].includes(x.kind));
+    const start = window.GAPlayTime ? window.GAPlayTime() : performance.now();
+    reaction = { id: action.id, kind: e?.kind ?? 'place', event: e, start, age: (now) => (still() ? 0.99 : (now - start) / 900) };
+    layout();
+    if (FAST) return;
+    if (!e) sound.clack();
+    else if (e.kind === 'open') {
+      sound.chime();
+      ceremony.innerHTML = `<span class="big" lang="zh-CN">${e.char}</span><span>${pinyin ? R.CHARS[e.char][2] + ' · ' : ''}${R.CHARS[e.char][3]}</span>`;
+      ceremony.classList.remove('go'); void ceremony.offsetWidth; ceremony.classList.add('go');
+    } else if (e.kind === 'reject') sound.thud();
+    if (S.events.some((x) => x.kind === 'room')) setTimeout(sound.room, 500);
+  });
+
+  // ---- reading check (before / after), stored on this device ----
+  const CHECK = ['河', '池', '他', '林', '休', '喝', '请', '晴'];
+  const DISTRACT = ['法', '海', '你', '树', '吃', '妈', '好', '唱'];
+  function options(ch, round) {
+    const pool = [...CHECK, ...DISTRACT].filter((x) => x !== ch);
+    const seedOf = (s) => [...s].reduce((a, c) => a * 31 + c.codePointAt(0), round === 'after' ? 7 : 3);
+    const picks = pool.sort((a, b) => hash(seedOf(ch + a)) - hash(seedOf(ch + b))).slice(0, 3);
+    return [ch, ...picks].sort((a, b) => hash(seedOf(a + round)) - hash(seedOf(b + round)));
+  }
+  const saved = () => { try { return JSON.parse(store.get('lcs-check') || '{}'); } catch { return {}; } };
+  function openCheck(round) {
+    const box = $('check');
+    let i = 0, score = 0;
+    const items = round === 'after' ? CHECK.slice().reverse() : CHECK.slice();
+    $('check-title').textContent = t(`check.title.${round}`);
+    $('check-done').hidden = true; $('check-close').hidden = true;
+    box.hidden = false;
+    function show() {
+      const ch = items[i];
+      $('check-progress').textContent = t('check.progress', { n: i + 1, total: items.length });
+      $('check-char').textContent = ch;
+      const opts = $('check-options');
+      opts.replaceChildren(...options(ch, round).map((o) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'ga-button'; b.textContent = R.CHARS[o][3];
+        b.addEventListener('click', () => {
+          if (o === ch) score += 1;
+          i += 1;
+          if (i < items.length) show(); else finish();
+        });
+        return b;
+      }));
+      opts.querySelector('button')?.focus();
+    }
+    function finish() {
+      const rec = saved(); rec[round] = { score, total: items.length, at: Date.now() };
+      store.set('lcs-check', JSON.stringify(rec));
+      $('check-char').textContent = ''; $('check-options').replaceChildren(); $('check-progress').textContent = '';
+      const done = $('check-done'); done.hidden = false;
+      done.textContent = t('check.done', { score, total: items.length }) +
+        (rec.before && rec.after && round === 'after' ? ` ${t('check.compare', { before: rec.before.score, after: rec.after.score, total: items.length })}` : '');
+      $('check-close').hidden = false; $('check-close').focus();
+      readyStatus();
+    }
+    show();
+  }
+  $('check-close').addEventListener('click', () => { $('check').hidden = true; });
+  $('check-before').addEventListener('click', () => openCheck('before'));
+  function readyStatus() {
+    const rec = saved();
+    $('check-status').textContent = rec.before ? t('check.haveBefore', { before: rec.before.score, total: rec.before.total }) : t('check.needBefore');
+  }
+  readyStatus();
+
+  addEventListener('resize', () => { resize(); layout(); });
+  resize();
+  K.api.reset(Number(params.get('seed')) || 1);
+  window.__GA__ = K.api;
+  window.__GA_ART_STAGE__ = () => ({ scene: 'temple-hall', subjects: moFrame ? [moFrame.actor] : [] });
+  window.__GA_LIFE__ = () => ({ actors: moFrame ? [moFrame.life] : [] });
+  layout();
+  requestAnimationFrame(draw);
+})();
+
+</script>
+</body>
+</html>
