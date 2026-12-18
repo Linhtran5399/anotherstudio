@@ -1,0 +1,16 @@
+{
+  "version": 7,
+  "creationMode": "guided",
+  "request": "A temple game for a Mandarin beginner (about 5 points on Duolingo): combine radicals like 氵, 木, 口, 人 into simple characters to open doors. Menus and hints in English, with pinyin under the Chinese.",
+  "lang": "en",
+  "created": "2026-12-18T06:26:58.997Z",
+  "timeline": [
+    {
+      "round": 1,
+      "stage": "ask",
+      "reason": "design/kickoff.json is missing: send the person the one kickoff message and record their reply",
+      "at": "2026-12-18T06:26:58.998Z",
+      "elapsedMs": 1
+    }
+  ]
+}
