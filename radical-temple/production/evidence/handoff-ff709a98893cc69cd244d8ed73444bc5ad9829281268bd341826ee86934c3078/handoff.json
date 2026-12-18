@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "checkpointDigest": "7dd933f976d12c66217b7ae5a90c9c83b84092a9083c420a5a3317479bd89333",
+  "route": {
+    "kind": "local",
+    "reachability": "same-host-only",
+    "device": "desktop",
+    "separateDevice": false
+  },
+  "primaryDevice": "desktop",
+  "seed": 1,
+  "views": [
+    {
+      "platform": "desktop",
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "locale": "en",
+      "url": "http://127.0.0.1:42017/game/index.html?seed=1&lang=en",
+      "attempts": [
+        "attempt 1: ready"
+      ],
+      "frames": [
+        {
+          "frame": "view-0-ready.png",
+          "sha256": "a438c3deb95771c711e64ba1b832cd628a132bb8e7d8808d24d3bf88c13ebb94"
+        },
+        {
+          "frame": "view-0-opening.png",
+          "sha256": "09e063795117538b99a7f90e0f9ef7f9b35b623e6f0c41816e74ca2543e62135"
+        },
+        {
+          "frame": "view-0-contact.png",
+          "sha256": "a17e6cc7cfd067bd4ea76331ea96b0acfa56945d50e4e0ef43ee20e805cacb63"
+        }
+      ],
+      "start": true,
+      "action": "build-pool",
+      "gestures": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action='rad-氵']"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action='comp-也']"
+        }
+      ],
+      "cue": [
+        "A dark, bare garden: build a word for trees\n\nNext doors: trees → person → rest",
+        "池\npool, pond"
+      ],
+      "before": [],
+      "after": [
+        "池"
+      ],
+      "cueFrame": "view-0-contact.png",
+      "input": "click"
+    },
+    {
+      "platform": "phone",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "locale": "en",
+      "url": "http://127.0.0.1:42017/game/index.html?seed=1&lang=en",
+      "attempts": [
+        "attempt 1: ready"
+      ],
+      "frames": [
+        {
+          "frame": "view-1-ready.png",
+          "sha256": "184e08b83bdd5db6e7bfbff14732146988211c413c0a87d55b102f06839447b3"
+        },
+        {
+          "frame": "view-1-opening.png",
+          "sha256": "08409c3e220de0278bcc4435444debdee47a9444c1caee69131617143fe5efe3"
+        },
+        {
+          "frame": "view-1-contact.png",
+          "sha256": "05a507b30c912df49fb959d9923af2d28a2562004cddf57c21cb8656e33a6850"
+        }
+      ],
+      "start": true,
+      "action": "build-pool",
+      "gestures": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action='rad-氵']"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action='comp-也']"
+        }
+      ],
+      "cue": [
+        "A dark, bare garden: build a word for trees\n\nNext doors: trees → person → rest",
+        "池\npool, pond"
+      ],
+      "before": [],
+      "after": [
+        "池"
+      ],
+      "cueFrame": "view-1-contact.png",
+      "input": "touch"
+    }
+  ]
+}

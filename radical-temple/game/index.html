@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-ga-turn="room">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title data-i18n="title"></title>
+<link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="world" data-ga-world data-ga-art-stage>
+  <canvas id="stage"></canvas>
+  <div id="hotspots"></div>
+  <div id="seal-slots" aria-live="polite"></div>
+  <div id="bubbles" data-ga-feedback></div>
+</div>
+<header id="hud" class="band top" data-ga-hud>
+  <div class="ga-hud">
+    <h1 data-ga-copy="title" data-i18n="title"></h1>
+    <p data-ga-copy="subtitle" data-i18n="subtitle"></p>
+  </div>
+  <p class="ga-hud" id="goal" data-ga-goal></p>
+  <div class="ga-hud" id="clock"></div>
+  <div class="ga-hud" id="oil" data-ga-meter="oil" data-ga-min="0">
+    <span data-ga-meter-label data-i18n="hud.oil"></span> <span id="total"></span>
+    <span id="warning" data-ga-warning hidden data-i18n="hud.warning"></span>
+  </div>
+  <p class="ga-hud" id="result" hidden></p>
+</header>
+<footer class="band bottom">
+  <section data-ga-history-container hidden></section>
+  <div id="ledge">
+    <div id="radicals" class="tray" data-i18n-label="hud.radicals" role="group"></div>
+    <div id="components" class="tray" data-i18n-label="hud.components" role="group"></div>
+  </div>
+  <div id="hud-actions"></div>
+  <button class="ga-button" id="pinyin" type="button" aria-pressed="false"></button>
+  <button class="ga-button" id="pause" type="button"></button>
+</footer>
+<section data-ga-run-ready hidden>
+  <h2 data-i18n="title"></h2>
+  <p data-ga-goal data-i18n="ready.goal"></p>
+  <p id="rules" data-i18n="ready.rules"></p>
+  <p id="check-status"></p>
+  <button class="ga-button" type="button" id="check-before" data-i18n="check.before"></button>
+  <button class="ga-button" type="button" data-ga-ui="start"></button>
+</section>
+<section id="menu" data-ga-pause-menu hidden>
+  <h2></h2>
+  <button class="ga-button" type="button" data-ga-ui="resume"></button>
+  <button class="ga-button" type="button" data-ga-ui="reset"></button>
+</section>
+<button class="ga-button" type="button" id="end-reset" hidden></button>
+<div id="check" hidden role="dialog" aria-modal="true" aria-labelledby="check-title">
+  <div class="check-card">
+    <h2 id="check-title"></h2>
+    <p id="check-progress"></p>
+    <p id="check-char" lang="zh-CN"></p>
+    <div id="check-options"></div>
+    <p id="check-done" hidden></p>
+    <button class="ga-button" type="button" id="check-close" hidden data-i18n="check.close"></button>
+  </div>
+</div>
+<div class="ga-toast" id="ceremony" aria-live="polite"></div>
+<script src="ga-kernel.js"></script>
+<script src="rules.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

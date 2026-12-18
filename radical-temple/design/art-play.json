@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "seed": 1,
+  "firstMove": {
+    "desktop": {
+      "id": "build-pool",
+      "events": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action='rad-氵']"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action='comp-也']"
+        }
+      ],
+      "expect": {
+        "source": "state",
+        "path": [
+          "built"
+        ],
+        "equals": [
+          "池"
+        ]
+      }
+    },
+    "phone": {
+      "id": "build-pool",
+      "events": [
+        {
+          "kind": "click",
+          "target": "[data-ga-action='rad-氵']"
+        },
+        {
+          "kind": "click",
+          "target": "[data-ga-action='comp-也']"
+        }
+      ],
+      "expect": {
+        "source": "state",
+        "path": [
+          "built"
+        ],
+        "equals": [
+          "池"
+        ]
+      }
+    }
+  }
+}

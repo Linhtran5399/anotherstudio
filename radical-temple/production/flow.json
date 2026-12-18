@@ -67,6 +67,13 @@
       "reason": "the playable starter is missing: add the template or engine starter with ga init --adopt (writing an entry path alone is insufficient)",
       "at": "2026-12-18T07:25:17.153Z",
       "elapsedMs": 46212
+    },
+    {
+      "round": 1,
+      "stage": "style",
+      "reason": "the person has not reviewed the style yet: run ga shots <dir> --art, then open ga checkpoint <dir> style --still <key art> and record their verdict",
+      "at": "2026-12-18T07:25:30.818Z",
+      "elapsedMs": 13665
     }
   ]
 }

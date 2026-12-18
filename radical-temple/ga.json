@@ -1,5 +1,250 @@
 {
   "id": "radical-temple",
   "title": "The Lantern Cat's Seals",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "tagline": "A black cat lantern-keeper builds Chinese characters from carved stones to open a sunken temple's doors.",
+  "knowledgeGoal": "Build characters whose whole meaning fits the need: the meaning part (radical) gives the category, components are shared across words, and some 氵 characters are not water words.",
+  "genre": "resource-puzzle adventure",
+  "minutes": 10,
+  "entry": "game/index.html",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 600,
+    "minWinSteps": 20,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "i18n": {
+    "locales": [
+      "en"
+    ],
+    "default": "en",
+    "dir": "game/i18n"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": [
+        "room",
+        "rooms",
+        "oil",
+        "door",
+        "radicals",
+        "satchel"
+      ],
+      "properties": {
+        "room": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rooms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "oil": {
+          "type": "integer"
+        },
+        "door": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "need": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upcoming": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "radicals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "satchel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "slot": {
+          "type": "object"
+        },
+        "alcove": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "actionSpace": {
+      "rad-氵": {},
+      "rad-木": {},
+      "rad-亻": {},
+      "rad-口": {},
+      "rad-女": {},
+      "rad-讠": {},
+      "rad-日": {},
+      "comp-丩": {},
+      "comp-主": {},
+      "comp-乍": {},
+      "comp-乔": {},
+      "comp-乞": {},
+      "comp-也": {},
+      "comp-先": {},
+      "comp-几": {},
+      "comp-去": {},
+      "comp-可": {},
+      "comp-奇": {},
+      "comp-子": {},
+      "comp-对": {},
+      "comp-尔": {},
+      "comp-工": {},
+      "comp-干": {},
+      "comp-斤": {},
+      "comp-昌": {},
+      "comp-昜": {},
+      "comp-曷": {},
+      "comp-木": {},
+      "comp-本": {},
+      "comp-殳": {},
+      "comp-每": {},
+      "comp-胡": {},
+      "comp-舌": {},
+      "comp-言": {},
+      "comp-酉": {},
+      "comp-门": {},
+      "comp-青": {},
+      "comp-马": {},
+      "clear": {},
+      "stair": {},
+      "alcove": {}
+    },
+    "tasks": {
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 600000,
+          "to": 699999
+        }
+      },
+      "difficulties": [
+        1,
+        2,
+        3
+      ],
+      "defaultDifficulty": 1
+    },
+    "capabilities": [
+      {
+        "id": "seal-building",
+        "description": "Build real characters whose meaning fits each door's need while conserving components that later doors share.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [
+            1,
+            2,
+            3
+          ],
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Vary the seed so the component deal and alcove change while room needs stay fixed."
+      }
+    ]
+  },
+  "onboarding": {
+    "firstAction": "rad-氵"
+  },
+  "firstlook": {
+    "en": {
+      "about": "A black cat opens stone door seals by building Chinese characters.",
+      "goal": "Open every door in five halls before the lantern oil runs out.",
+      "firstAction": "Pick the water meaning stone 氵, then a component.",
+      "confirmed": "The seal built a character and showed its meaning.",
+      "nextAction": "Read the next doors before spending a shared component."
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "opening-water",
+        "seed": 1,
+        "prefix": [],
+        "action": "rad-氵"
+      },
+      {
+        "id": "opening-tree",
+        "seed": 1,
+        "prefix": [],
+        "action": "rad-木"
+      }
+    ]
+  },
+  "art": {
+    "line": "code",
+    "staging": {
+      "cases": [
+        {
+          "id": "first-seal",
+          "actor": "mo",
+          "seed": 1,
+          "prefix": [
+            "rad-氵"
+          ],
+          "action": "comp-也"
+        }
+      ]
+    }
+  },
+  "life": {
+    "cast": "solo"
+  },
+  "engine": "plain",
+  "style": {
+    "pack": "flat-vector"
+  },
+  "look": {
+    "dimension": "2d",
+    "style": "pixel-art",
+    "stylisation": "Night temple hall in chunky pixel art: carved stone, lanterns, moss and wisteria, after the owner's black-cat reference.",
+    "palette": [
+      "#3b5fb0",
+      "#1c1a3a",
+      "#6b5a52",
+      "#7fa83a",
+      "#f2c230",
+      "#e8708a",
+      "#a8327a",
+      "#141018",
+      "#4fa3c7"
+    ],
+    "camera": "Straight-on side view at eye level with Mo; door seal centre-right.",
+    "conceit": "Lantern-lit stone temple"
+  }
 }

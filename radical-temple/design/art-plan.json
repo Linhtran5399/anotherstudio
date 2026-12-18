@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "title": "The Lantern Cat's Seals",
+  "concept": "lantern-seals",
+  "engine": "plain",
+  "look": {
+    "medium": "Hand-placed pixel art at a 320x180 logical canvas, scaled up by whole numbers with nearest-neighbour sampling; dithered clusters of 2-3 pixels for foliage and stone grain, single-pixel highlights on wet edges.",
+    "camera": "Straight-on side view at eye level with Mo, horizon at about 70% of the screen height; the floor is a shallow strip, the far door with its seal sits centre-right, the satchel tile bar is a stone ledge along the bottom.",
+    "light": "Warm lantern light from the cat's raised lantern, upper-left of the cat, golden #f2c230 falling off within about 60 pixels; the room is otherwise night blue.",
+    "palette": {
+      "night-sky": "#3b5fb0",
+      "deep-indigo": "#1c1a3a",
+      "temple-stone": "#6b5a52",
+      "moss-leaf": "#7fa83a",
+      "lantern-gold": "#f2c230",
+      "ember-pink": "#e8708a",
+      "potion-magenta": "#a8327a",
+      "cat-ink": "#141018",
+      "pool-water": "#4fa3c7"
+    }
+  },
+  "tier": "T0",
+  "route": "code",
+  "assets": [
+    {
+      "id": "keyart",
+      "kind": "image",
+      "brief": "Mo in a lantern-lit hall, water lapping at the steps, a round stone seal with a carved wave on the far door, six stone tiles 氵 木 亻 也 可 青 in the satchel bar · a stone seal carved with a wave on the far door · build 河 hé (river) and the water drains away, keeping your 也. Or build 池 chí (pool) and the water settles into a pond, keeping your 可",
+      "provider": "engine",
+      "paid": false,
+      "how": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "fallback": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "bind": "Style anchor. Match the opening camera, light and silhouette.",
+      "dependsOn": []
+    },
+    {
+      "id": "backdrop",
+      "kind": "image",
+      "brief": "Mo in a lantern-lit hall, water lapping at the steps, a round stone seal with a carved wave on the far door, six stone tiles 氵 木 亻 也 可 青 in the satchel bar · Straight-on side view at eye level with Mo, horizon at about 70% of the screen height; the floor is a shallow strip, the far door with its seal sits centre-right, the satchel tile bar is a stone ledge along the bottom.",
+      "provider": "engine",
+      "paid": false,
+      "how": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "fallback": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "bind": "Behind the play layer. Leave the first choice unobstructed.",
+      "dependsOn": [
+        "keyart"
+      ]
+    },
+    {
+      "id": "focus",
+      "kind": "image",
+      "brief": "a stone seal carved with a wave on the far door · water lapping at the steps",
+      "provider": "engine",
+      "paid": false,
+      "how": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "fallback": "Draw layered shapes with the approved palette in the game and capture a clean frame.",
+      "bind": "The first selectable object. Match its visible boundary to its hit target.",
+      "dependsOn": [
+        "keyart"
+      ]
+    },
+    {
+      "id": "move-1",
+      "kind": "animation",
+      "brief": "Slot 氵 + 可 to build 河 hé river · the water drains down a new channel and the 也 tile stays in the satchel",
+      "provider": "engine",
+      "paid": false,
+      "how": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "fallback": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "bind": "Play on the matching input and show its consequence on the target.",
+      "dependsOn": [
+        "focus"
+      ]
+    },
+    {
+      "id": "move-2",
+      "kind": "animation",
+      "brief": "Slot 氵 + 也 to build 池 chí pool · the water settles into a pond and the 可 tile stays in the satchel",
+      "provider": "engine",
+      "paid": false,
+      "how": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "fallback": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state.",
+      "bind": "Play on the matching input and show its consequence on the target.",
+      "dependsOn": [
+        "focus"
+      ]
+    },
+    {
+      "id": "contact-sound",
+      "kind": "sound",
+      "brief": "a stone seal carved with a wave on the far door · build 河 hé (river) and the water drains away, keeping your 也. Or build 池 chí (pool) and the water settles into a pond, keeping your 可",
+      "provider": "engine",
+      "paid": false,
+      "how": "Synthesize a short cue with ga-audio after user input and pair it with a visible change.",
+      "fallback": "Synthesize a short cue with ga-audio after user input and pair it with a visible change.",
+      "bind": "Trigger at contact, never on hover. Keep the visual cue when muted.",
+      "dependsOn": [
+        "focus"
+      ]
+    },
+    {
+      "id": "score",
+      "kind": "music",
+      "brief": "Mo in a lantern-lit hall, water lapping at the steps, a round stone seal with a carved wave on the far door, six stone tiles 氵 木 亻 也 可 青 in the satchel bar · The last seal of a room spins, the built character blazes gold, Mo's lantern flares and the whole hall lights up",
+      "provider": "engine",
+      "paid": false,
+      "how": "Use the ga-audio score kit with tension and rest variations of one motif.",
+      "fallback": "Use the ga-audio score kit with tension and rest variations of one motif.",
+      "bind": "Transition from pressure to payoff on game state.",
+      "dependsOn": [
+        "contact-sound"
+      ]
+    }
+  ],
+  "options": {
+    "image": [
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Draw layered shapes with the approved palette in the game and capture a clean frame."
+      }
+    ],
+    "animation": [
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Animate the live object through anticipation, contact and recovery. Provide an instant reduced-motion state."
+      }
+    ],
+    "sound": [
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Synthesize a short cue with ga-audio after user input and pair it with a visible change."
+      }
+    ],
+    "music": [
+      {
+        "provider": "engine",
+        "paid": false,
+        "how": "Use the ga-audio score kit with tension and rest variations of one motif."
+      }
+    ]
+  },
+  "review": [
+    "Check ga art studio --json for matching local objects, actions, effects, sounds and camera moves. Use data-ga-studio slots or list selected IDs in plan.studio, then ga art assemble <dir>.",
+    "Check source licences and costs before production. Only use paid alternatives with approval. Import generated key art before generated models, video or audio.",
+    "Record credits and live bindings in game/assets/manifest.json. Bundle runtime assets locally and test without a network.",
+    "Run ga shots <dir> --art. Compare the first input and both outcomes to the anchor at target size. Repair the failing asset and recapture."
+  ]
+}
