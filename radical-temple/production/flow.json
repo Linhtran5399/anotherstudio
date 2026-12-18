@@ -11,6 +11,20 @@
       "reason": "design/kickoff.json is missing: send the person the one kickoff message and record their reply",
       "at": "2026-12-18T06:26:58.998Z",
       "elapsedMs": 1
+    },
+    {
+      "round": 1,
+      "stage": "ask",
+      "reason": "kickoff.optionMap: save the exact rendered options with field, label, value and rendered text",
+      "at": "2026-12-18T07:02:19.186Z",
+      "elapsedMs": 2120188
+    },
+    {
+      "round": 1,
+      "stage": "concept",
+      "reason": "design/concept.md is missing",
+      "at": "2026-12-18T07:03:00.149Z",
+      "elapsedMs": 40963
     }
   ]
 }

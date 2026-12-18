@@ -1,6 +1,107 @@
 {
   "version": 1,
-  "frozen": false,
-  "userWords": "A temple game for a Mandarin beginner (about 5 points on Duolingo): combine radicals like 氵, 木, 口, 人 into simple characters to open doors. Menus and hints in English, with pinyin under the Chinese.",
-  "requirements": []
+  "frozen": true,
+  "userWords": "A temple game for a Mandarin beginner (about 5 points on Duolingo): combine radicals like 氵, 木, 口, 人 into simple characters to open doors. Menus and hints in English, with pinyin under the Chinese.\n1. B\n2. A\n3. B. Or check referal image attached in this thread\n4. B",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "The player builds characters from a radical (氵, 木, 口, 亻/人 and similar) plus a component; a door opens only when the result is a real character whose meaning fits the room's clue.",
+      "source": "user",
+      "quote": "combine radicals like 氵, 木, 口, 人 into simple characters to open doors",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R2",
+      "text": "A short reading check runs before and after play, with matched items, and shows whether the player can now read more of the characters.",
+      "source": "user",
+      "quote": "1. B",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "text": "Content fits a Mandarin beginner: common, simple characters only.",
+      "source": "user",
+      "quote": "for a Mandarin beginner (about 5 points on Duolingo)",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "Plays in a laptop browser by the owner alone; one run lasts about 10 minutes with 20+ correct builds across 4-5 rooms.",
+      "source": "user",
+      "quote": "2. A",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "text": "Look: a carved stone temple lit by lanterns, in pixel art following the owner's reference image (night blues, warm gold light, foliage, glowing accents); radicals are stone tiles slotting into door seals.",
+      "source": "user",
+      "quote": "3. B. Or check referal image attached in this thread",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R6",
+      "text": "Pinyin with tone marks is hidden by default and can be toggled on.",
+      "source": "user",
+      "quote": "4. B",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R7",
+      "text": "After each build the English meaning of the character is shown.",
+      "source": "user",
+      "quote": "4. B",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R8",
+      "text": "No timer pressure; any room can be replayed.",
+      "source": "user",
+      "quote": "4. B",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "text": "Sound is on, with a short chime when a door opens.",
+      "source": "user",
+      "quote": "4. B",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R10",
+      "text": "Menus and hints are in English.",
+      "source": "user",
+      "quote": "Menus and hints in English",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R11",
+      "text": "Runs offline once loaded in a current Chrome, Edge, Firefox or Safari.",
+      "source": "user",
+      "assumed": true,
+      "check": {
+        "kind": "play"
+      }
+    }
+  ],
+  "learningClaim": "After one ~10-minute run, the owner reads (meaning, and with pinyin shown, sound) more of the run's target characters correctly on the post-play check than on the matched pre-play check."
 }

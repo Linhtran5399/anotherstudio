@@ -1,0 +1,153 @@
+{
+  "question": "Step 1 of 9 still needs your answers. Reply with letters, e.g. “1A 2A 3B 4: no timer”, or say “you decide” to use all the recommended options.\n1. What the player learns and how the game judges it — A (recommended): build characters from a radical plus a component; the radical hints at the meaning (氵 water → 河 hé river, 湖 hú lake; 木 tree → 林 lín grove, 休 xiū rest; 口 mouth → 吃 chī eat, 喝 hē drink; 人/亻 person → 你 nǐ you, 他 tā he). A door opens only if the character is real and fits the room's clue. Rules checked against real character structure; the game doesn't test whether you learned. B: the same game, plus a short check before and after play to measure whether you can now read the characters. C: recognition only, pick the meaning to open the door.\n2. Who plays, on what, for how long — A (recommended): you alone, laptop browser, ~10-minute run, about 20+ correct builds across 4–5 rooms. B: you on a phone browser, 5-minute runs. C: a class through a link (tell me network limits and oldest browser). Delivery: A (recommended) you play it yourself; B offline file; C link for students.\n3. Look (art drawn in code) — A (recommended): ink-wash scroll. B: carved stone temple lit by lanterns, radicals are stone tiles slotting into door seals, warm glow. C: red lacquer and gold papercut. Or send a reference image.\n4. Must have or must avoid — A (recommended): pinyin with tone marks under every character, English meaning after each build, no timer pressure, replay a room, sound on with a door chime. B: the same, but pinyin starts hidden and can be turned on. Or tell me anything else.",
+  "answer": "1. B\n2. A\n3. B. Or check referal image attached in this thread\n4. B",
+  "chosen": {
+    "domainObject": "Simplified Chinese characters built from a semantic radical (氵, 木, 口, 亻/人 and a few more) plus a component",
+    "focus": "Judge which radical-and-component combination makes a real character whose meaning fits the room's clue (water, tree, mouth, person)",
+    "learningEvidence": "assess-learning",
+    "audience": "The owner alone, a Mandarin beginner (about 5 points on Duolingo)",
+    "primaryDevice": "desktop",
+    "deliveryMode": "self",
+    "deliveryTarget": {
+      "devices": [
+        "desktop"
+      ],
+      "network": "unknown",
+      "browserFloor": "unknown"
+    },
+    "length": "About 10 minutes per run, 20+ correct builds across 4-5 rooms",
+    "look": "Carved stone temple lit by lanterns, rendered as pixel art following the owner's reference image: deep night blues, warm gold lantern light, yellow-green foliage, magenta/pink glowing accents; radicals are stone tiles that slot into door seals",
+    "musts": [
+      "Short reading check before and after play to measure whether the owner can now read the characters",
+      "Pinyin with tone marks hidden by default, with a toggle to show it",
+      "English meaning shown after each build",
+      "No timer pressure",
+      "Any room can be replayed",
+      "Sound on, with a short chime when a door opens",
+      "Menus and hints in English"
+    ],
+    "referenceImage": "design/reference-owner.webp (attached with the reply: pixel-art black cat alchemist raising a glowing potion beside a table of bottles, stone wall, yellow-green foliage, red mushrooms, deep blue night)"
+  },
+  "assumed": [
+    "Network: unknown, assume the owner's normal home internet; the game runs offline once loaded",
+    "Oldest browser: unknown, assume a current Chrome, Edge, Firefox or Safari on a laptop"
+  ],
+  "optionMap": [
+    {
+      "field": "domainObject",
+      "label": "A",
+      "value": "Simplified Chinese characters built from a semantic radical (氵, 木, 口, 亻/人 and a few more) plus a component",
+      "rendered": "A (recommended): build characters from a radical plus a component",
+      "recommended": true
+    },
+    {
+      "field": "domainObject",
+      "label": "C",
+      "value": "Characters read whole, meaning picked from choices",
+      "rendered": "C: recognition only"
+    },
+    {
+      "field": "focus",
+      "label": "A",
+      "value": "Judge which radical-and-component combination makes a real character whose meaning fits the room's clue (water, tree, mouth, person)",
+      "rendered": "A (recommended): build characters from a radical plus a component",
+      "recommended": true
+    },
+    {
+      "field": "focus",
+      "label": "C",
+      "value": "Pick the meaning of a shown character",
+      "rendered": "C: recognition only, pick the meaning to open the door"
+    },
+    {
+      "field": "learningEvidence",
+      "label": "A",
+      "value": "rules-only",
+      "rendered": "A (recommended): build characters",
+      "recommended": true
+    },
+    {
+      "field": "learningEvidence",
+      "label": "B",
+      "value": "assess-learning",
+      "rendered": "B: the same game, plus a short check before and after play"
+    },
+    {
+      "field": "audience",
+      "label": "A",
+      "value": "The owner alone, a Mandarin beginner (about 5 points on Duolingo)",
+      "rendered": "A (recommended): you alone",
+      "recommended": true
+    },
+    {
+      "field": "audience",
+      "label": "C",
+      "value": "A class",
+      "rendered": "C: a class through a link"
+    },
+    {
+      "field": "primaryDevice",
+      "label": "A",
+      "value": "desktop",
+      "rendered": "A (recommended): you alone, laptop browser",
+      "recommended": true
+    },
+    {
+      "field": "primaryDevice",
+      "label": "B",
+      "value": "phone",
+      "rendered": "B: you on a phone browser"
+    },
+    {
+      "field": "deliveryMode",
+      "label": "A",
+      "value": "self",
+      "rendered": "A (recommended) you play it yourself",
+      "recommended": true
+    },
+    {
+      "field": "deliveryMode",
+      "label": "B",
+      "value": "offline-file",
+      "rendered": "B offline file"
+    },
+    {
+      "field": "deliveryMode",
+      "label": "C",
+      "value": "classroom-link",
+      "rendered": "C link for students"
+    },
+    {
+      "field": "length",
+      "label": "A",
+      "value": "About 10 minutes per run, 20+ correct builds across 4-5 rooms",
+      "rendered": "A (recommended): you alone, laptop browser, ~10-minute run",
+      "recommended": true
+    },
+    {
+      "field": "length",
+      "label": "B",
+      "value": "5-minute runs",
+      "rendered": "B: you on a phone browser, 5-minute runs"
+    },
+    {
+      "field": "look",
+      "label": "A",
+      "value": "Ink-wash scroll",
+      "rendered": "A (recommended): ink-wash scroll",
+      "recommended": true
+    },
+    {
+      "field": "look",
+      "label": "B",
+      "value": "Carved stone temple lit by lanterns, rendered as pixel art following the owner's reference image: deep night blues, warm gold lantern light, yellow-green foliage, magenta/pink glowing accents; radicals are stone tiles that slot into door seals",
+      "rendered": "B: carved stone temple lit by lanterns"
+    },
+    {
+      "field": "look",
+      "label": "C",
+      "value": "Red lacquer and gold papercut",
+      "rendered": "C: red lacquer and gold papercut"
+    }
+  ]
+}
