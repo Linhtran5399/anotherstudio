@@ -46,6 +46,20 @@
       "reason": "design/concept-pick.json is missing: show the person the passing concept cards and record their choice",
       "at": "2026-12-18T07:08:11.496Z",
       "elapsedMs": 17625
+    },
+    {
+      "round": 1,
+      "stage": "concept",
+      "reason": "concepts[0] (lantern-seals): sourceReview: the source review must match these current inputs; record digest d73907250992ee8e0821cf4c7a3ca6d848e6ccf52d58bcc391c6f1994a6e9767 after review",
+      "at": "2026-12-18T07:24:07.072Z",
+      "elapsedMs": 955576
+    },
+    {
+      "round": 1,
+      "stage": "art",
+      "reason": "write design/animation.md with the decision, mistake and ending rows (see ga-animation)",
+      "at": "2026-12-18T07:24:30.941Z",
+      "elapsedMs": 23869
     }
   ]
 }

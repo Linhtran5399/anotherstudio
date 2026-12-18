@@ -23,9 +23,9 @@
         "best10s": "The last seal of a room spins, the built character blazes gold, Mo's lantern flares and the whole hall lights up",
         "opening": {
           "device": "desktop",
-          "object": "The glowing stone seal on the flooded hall's door",
-          "cue": "A carved wave on the seal and water lapping at the steps",
-          "choice": "Build 河 with 可 or 池 with 也, keeping the other component for the doors shown ahead"
+          "object": "a stone seal carved with a wave on the far door",
+          "cue": "water lapping at the steps",
+          "choice": "build 河 hé (river) and the water drains away, keeping your 也. Or build 池 chí (pool) and the water settles into a pond, keeping your 可"
         },
         "knowledge": {
           "claim": "In a pictophonetic character such as 池 the semantic component 氵 marks the meaning category and the other component (也) is labelled phonetic; but real characters that contain 氵 can mean something outside 'water' (法 'law', an ideographic compound; 注 'concentrate'; 活 'live'), so the whole character's meaning, not the radical alone, decides whether it fits a water need.",
@@ -41,21 +41,21 @@
             "snapshot": "design/sources/makemeahanzi-dictionary-excerpt.txt"
           },
           "normal": {
-            "situation": "A flooded hall's seal needs a water word and the player slots 氵 + 也",
-            "outcome": "池 chí 'pool, pond' is real and its semantic part is 氵 water, so the door opens and the hall water settles into a pond"
+            "situation": "氵 + 也 = 池 chí \"pool\"",
+            "outcome": "It's a water word, so it works where you need water."
           },
           "contrast": {
             "kind": "misconception",
-            "situation": "The player trusts the water radical alone and slots 氵 + 去 into the same flooded seal",
-            "outcome": "法 fǎ is real but means 'law, rule, method', so the seal carves 法 'law', the water keeps rising and one lantern oil burns"
+            "situation": "氵 + 去 = 法 fǎ \"law\"",
+            "outcome": "It's a real character with the water radical, but it isn't a water word, so it fails."
           },
-          "consequence": "The seal carves the built character with its English meaning; a fitting water word drains the hall, a non-fitting one leaves the water rising and burns lantern oil.",
+          "consequence": "carves 法 \"law\" into the seal, the water keeps rising, and you lose one lantern oil",
           "shape": "classification",
           "fit": "Both cases use the same 氵 tile on the same seal, so the only difference is whether the whole character's meaning, recorded in the dataset definition, belongs to the water category the room needs."
         },
         "agent": {
           "capability": "Choose meaning-part and component tiles to build real characters whose meaning fits each need while conserving shared components",
-          "task": "Open all doors of a five-room run with the most lantern oil left",
+          "task": "open every door in a five-room run with as much lantern oil left as possible",
           "publicInputs": "The current need icon on each visible seal, the satchel tiles, lantern oil and the next three needs on the corridor map",
           "legalActions": "Slot one meaning-part tile and one component tile into the active seal, light an alcove lantern, or step back to replay the room",
           "shortcut": "Always pick the radical matching the need icon and ignore what the whole character means or which components later doors need",
@@ -111,8 +111,8 @@
         "builder": "main session (concept author)",
         "reviewer": "independent fresh-agent reviewer ab94ad7167c4a546f",
         "verdict": "supports",
-        "reason": "Line 8 lists 池 'pool, pond' as ⿰氵也, pictophonetic, with 氵 semantic (hint 'water') and 也 phonetic. Line 11 lists 法 as ⿰氵去, ideographic, meaning 'law, rule, statute; method, way'. Lines 10 and 12 list 注 'to concentrate' and 活 'to exist, to live', both with semantic 氵. So a 氵 character can mean something other than water, and the whole character's meaning decides whether it fits. Caveat: 法 is labelled ideographic, not pictophonetic, and the game must not present it as one.",
-        "digest": "9b9fa5d62f86d4fa454e778f9d0f02c4f1b73ecaeaddd49240942af54407c1fa"
+        "reason": "Line 8 gives 池 (chí) as pool, pond, built ⿰氵也 with 氵 as the semantic part labelled water, so it fits a water need. Line 11 gives 法 (fǎ) as ⿰氵去 meaning law, rule, method: a real 氵 character that is not a water word; lines 10 and 12 (注 concentrate, 活 live) show the same pattern. The outcomes and visible consequences are game effects consistent with these entries. Caveat: 法 is labelled ideographic, not pictophonetic.",
+        "digest": "d73907250992ee8e0821cf4c7a3ca6d848e6ccf52d58bcc391c6f1994a6e9767"
       }
     },
     {
@@ -125,9 +125,9 @@
         "best10s": "The last spell of a room blooms into the world and the archway's lanterns light one by one, or a wrong word raises a stone law tablet into the flood while Old Yan sighs",
         "opening": {
           "device": "desktop",
-          "object": "The chasm edge with the tile ring around the brush",
-          "cue": "A lantern-lit ledge across the gap and a window above",
-          "choice": "Build 桥 bridge across the chasm or 林 grove under the window"
+          "object": "the edge of a chasm",
+          "cue": "a lantern on the far ledge and a glowing window above",
+          "choice": "cast 桥 qiáo and a bridge spans the gap, but it uses up the 木 the grove needs. Or cast 林 lín and a grove lifts you to the window, leaving the chasm open"
         },
         "knowledge": {
           "claim": "In a pictophonetic character such as 池 the semantic component 氵 marks the meaning category and the other component (也) is labelled phonetic; but real characters that contain 氵 can mean something outside 'water' (法 'law', an ideographic compound; 注 'concentrate'; 活 'live'), so the whole character's meaning, not the radical alone, decides whether it fits a water need.",
@@ -143,21 +143,21 @@
             "snapshot": "design/sources/makemeahanzi-dictionary-excerpt.txt"
           },
           "normal": {
-            "situation": "A flood blocks the stairs and the scribe writes 氵 + 也",
-            "outcome": "池 chí 'pool' appears and the flood sinks into a pool, clearing the stairs"
+            "situation": "氵 + 也 = 池 chí \"pool\"",
+            "outcome": "It's a water word, so it works where you need water."
           },
           "contrast": {
             "kind": "misconception",
-            "situation": "The scribe trusts the water radical alone and writes 氵 + 去 at the flood",
-            "outcome": "法 fǎ 'law' appears as a stone tablet, the flood stays and one ink is spent"
+            "situation": "氵 + 去 = 法 fǎ \"law\"",
+            "outcome": "It's a real character with the water radical, but it isn't a water word, so it fails."
           },
-          "consequence": "The built word appears as an object in the room: 池 sinks the flood into a pool, while 法 raises a stone law tablet that blocks the path.",
+          "consequence": "It raises a stone 法 \"law\" tablet into the flood",
           "shape": "classification",
           "fit": "Both builds put 氵 into the spell; only the dataset meaning of the whole character decides whether water or a law tablet appears."
         },
         "agent": {
           "capability": "Choose meaning-part and component tiles to build real characters whose meaning fits each need while conserving shared components",
-          "task": "Cross every room of a run with the most ink left",
+          "task": "cross every room with as much ink left as possible",
           "publicInputs": "The current need icon on each visible seal, the satchel tiles, lantern oil and the next three needs on the corridor map",
           "legalActions": "Slot one meaning-part tile and one component tile into the active seal, light an alcove lantern, or step back to replay the room",
           "shortcut": "Always pick the radical matching the need icon and ignore what the whole character means or which components later doors need",
@@ -213,8 +213,8 @@
         "builder": "main session (concept author)",
         "reviewer": "independent fresh-agent reviewer ab94ad7167c4a546f",
         "verdict": "supports",
-        "reason": "Line 8 lists 池 'pool, pond' as ⿰氵也, pictophonetic, with 氵 semantic (hint 'water') and 也 phonetic. Line 11 lists 法 as ⿰氵去, ideographic, meaning 'law, rule, statute; method, way'. Lines 10 and 12 list 注 'to concentrate' and 活 'to exist, to live', both with semantic 氵. So a 氵 character can mean something other than water, and the whole character's meaning decides whether it fits. Caveat: 法 is labelled ideographic, not pictophonetic, and the game must not present it as one.",
-        "digest": "6215b05a966eedc9bea55fe65f58a4350f7f28f3f2d354151e5fd46220b80308"
+        "reason": "Line 8 gives 池 (chí) as pool, pond, built ⿰氵也 with 氵 as the semantic part labelled water, so it fits a water need. Line 11 gives 法 (fǎ) as ⿰氵去 meaning law, rule, method: a real 氵 character that is not a water word; lines 10 and 12 (注 concentrate, 活 live) show the same pattern. The outcomes and visible consequences are game effects consistent with these entries. Caveat: 法 is labelled ideographic, not pictophonetic.",
+        "digest": "7683085f1d34104c3b7bc7a4f489b9ddaa433ac1e0d2e40d81696415b00b2289"
       }
     },
     {
