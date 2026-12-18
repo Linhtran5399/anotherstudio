@@ -60,6 +60,13 @@
       "reason": "write design/animation.md with the decision, mistake and ending rows (see ga-animation)",
       "at": "2026-12-18T07:24:30.941Z",
       "elapsedMs": 23869
+    },
+    {
+      "round": 1,
+      "stage": "template",
+      "reason": "the playable starter is missing: add the template or engine starter with ga init --adopt (writing an entry path alone is insufficient)",
+      "at": "2026-12-18T07:25:17.153Z",
+      "elapsedMs": 46212
     }
   ]
 }

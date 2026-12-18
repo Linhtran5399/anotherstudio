@@ -1,0 +1,35 @@
+{
+  "title": "The Lantern Cat's Seals",
+  "about": "A black cat lantern-keeper opens stone door seals in a sunken mountain temple at night by slotting carved radical and component tiles into them.",
+  "source": "Night temple courtyards in southern China: weathered stone door seals and carved stele characters, paper lanterns, overgrown moss and hanging wisteria, after the owner's pixel-art reference of a black cat alchemist under night-blue foliage. Carved stone fits play because each tile and seal is literally a carved character part.",
+  "medium": "Hand-placed pixel art at a 320x180 logical canvas, scaled up by whole numbers with nearest-neighbour sampling; dithered clusters of 2-3 pixels for foliage and stone grain, single-pixel highlights on wet edges.",
+  "shape": "Chunky, slightly squat proportions: Mo is 3.5 heads tall with a long curling tail; stone seals are thick round discs with bevelled rims; doors are tall arches; tiles are square, chiselled with 1-pixel chamfers.",
+  "line": "No black outline; forms separate by value. The darkest edge colour is deep indigo #1c1a3a, used as a 1-pixel selective outline on the cat and on tiles against busy backgrounds.",
+  "shading": "Banded cel shading in 3 steps per material (shadow, base, light) plus a 1-pixel rim highlight; dithering only in transitions on large stone and sky areas.",
+  "texture": "Stone has scattered 1-2 pixel pits and moss clusters; water is horizontal 2-pixel shimmer bands; foliage is noisy dithered clumps of leaf green and lantern gold; carved characters are inset grooves with a light lower edge.",
+  "light": {
+    "key": "Warm lantern light from the cat's raised lantern, upper-left of the cat, golden #f2c230 falling off within about 60 pixels; the room is otherwise night blue.",
+    "rim": "Cool night-sky blue #3b5fb0 rim on the right edges of the cat, pillars and tiles; lit characters on seals glow ember pink to gold."
+  },
+  "palette": {
+    "night-sky": "#3b5fb0",
+    "deep-indigo": "#1c1a3a",
+    "temple-stone": "#6b5a52",
+    "moss-leaf": "#7fa83a",
+    "lantern-gold": "#f2c230",
+    "ember-pink": "#e8708a",
+    "potion-magenta": "#a8327a",
+    "cat-ink": "#141018",
+    "pool-water": "#4fa3c7"
+  },
+  "camera": "Straight-on side view at eye level with Mo, horizon at about 70% of the screen height; the floor is a shallow strip, the far door with its seal sits centre-right, the satchel tile bar is a stone ledge along the bottom.",
+  "detail": "Detail goes on the active seal, the tiles in the satchel and Mo's face and lantern; the walls, sky and foliage stay low-contrast and calm so the seal and the carved character read first.",
+  "avoid": [
+    "Smooth vector gradients or anti-aliased edges",
+    "Pure black outlines or pure white highlights",
+    "Cartoon temple cliches like red-and-gold lacquer everywhere",
+    "Readable text painted into the backdrop that competes with the tiles",
+    "Neon or saturated colour across the whole screen; saturation only on lanterns, lit characters and water",
+    "Mixed pixel scales between sprites and backdrop"
+  ]
+}
